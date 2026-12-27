@@ -7,8 +7,8 @@ edit_uri: edit/master/docs/
 copyright: Copyright © 2026 Furiusmax. All Rights Reserved.
 theme:
   name: material
-  logo: assets/logo.svg
-  favicon: assets/favicon.svg
+  logo: assets/sparks.svg
+  favicon: assets/sparks-tab.svg
   font:
     text: IBM Plex Sans
     code: IBM Plex Mono
