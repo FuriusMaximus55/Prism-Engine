@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "duration": 0.4,
+  "loop": false,
+  "anchor": {
+    "type": "world"
+  },
+  "layers": [
+    {
+      "type": "camera",
+      "fov": -7,
+      "roll": -1.5,
+      "hitstop": 0.08,
+      "life": 0.3
+    },
+    {
+      "type": "shake",
+      "strength": 2,
+      "life": 0.25,
+      "range": 8
+    }
+  ]
+}

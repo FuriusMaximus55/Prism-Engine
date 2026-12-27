@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "kind": "screen",
+  "nodes": {
+    "wave": {"type": "wave", "amount": 0.012, "waves": 3, "speed": 2, "at": [0, 0]},
+    "view": {"type": "view", "coords": "@wave", "at": [150, 0]},
+    "tint": {"type": "multiply", "a": "@view", "b": "@blue", "at": [300, 0]},
+    "blue": {"type": "color", "value": "#7FC4FF", "at": [150, 135]},
+    "result": {"type": "screen_output", "image": "@tint", "at": [450, 0]}
+  }
+}

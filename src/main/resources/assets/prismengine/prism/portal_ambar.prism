@@ -1,0 +1,510 @@
+{
+  "format": 1,
+  "duration": 12,
+  "loop": false,
+  "anchor": {
+    "type": "world"
+  },
+  "layers": [
+    {
+      "type": "mesh",
+      "shape": "lens",
+      "radius": [
+        2.6,
+        2.6
+      ],
+      "orient": "flat",
+      "position": [
+        0,
+        2.15,
+        4
+      ],
+      "shader": "prismengine:portal_void",
+      "color": [
+        "#FF8A1E"
+      ],
+      "curves": {
+        "size": [
+          [
+            0,
+            0
+          ],
+          [
+            0.25,
+            0.12
+          ],
+          [
+            0.75,
+            1.12,
+            "smooth"
+          ],
+          [
+            1.1,
+            1,
+            "smooth"
+          ],
+          [
+            10.6,
+            1,
+            "smooth"
+          ],
+          [
+            11.1,
+            1.12,
+            "smooth"
+          ],
+          [
+            11.9,
+            0
+          ]
+        ]
+      },
+      "facing": "fixed",
+      "height": 1.8,
+      "width": [
+        0.63,
+        0.63
+      ]
+    },
+    {
+      "type": "mesh",
+      "shape": "lens",
+      "radius": [
+        2.8,
+        2.8
+      ],
+      "orient": "flat",
+      "position": [
+        0,
+        2.15,
+        4
+      ],
+      "shader": "prismengine:portal_fire",
+      "color": [
+        "#FF8A1EC0"
+      ],
+      "glow": 0.7,
+      "glowRadius": "wide",
+      "curves": {
+        "size": [
+          [
+            0,
+            0
+          ],
+          [
+            0.25,
+            0.12
+          ],
+          [
+            0.75,
+            1.12,
+            "smooth"
+          ],
+          [
+            1.1,
+            1,
+            "smooth"
+          ],
+          [
+            10.6,
+            1,
+            "smooth"
+          ],
+          [
+            11.1,
+            1.12,
+            "smooth"
+          ],
+          [
+            11.9,
+            0
+          ]
+        ]
+      },
+      "facing": "fixed",
+      "height": 2.4,
+      "width": [
+        0.76,
+        0.76
+      ]
+    },
+    {
+      "type": "mesh",
+      "shape": "lens",
+      "radius": [
+        3.1,
+        3.1
+      ],
+      "orient": "flat",
+      "position": [
+        0,
+        2.15,
+        4
+      ],
+      "shader": "prismengine:portal_fire",
+      "color": [
+        "#FF781760"
+      ],
+      "glow": 0.4,
+      "glowRadius": "wide",
+      "curves": {
+        "size": [
+          [
+            0,
+            0
+          ],
+          [
+            0.25,
+            0.12
+          ],
+          [
+            0.75,
+            1.12,
+            "smooth"
+          ],
+          [
+            1.1,
+            1,
+            "smooth"
+          ],
+          [
+            10.6,
+            1,
+            "smooth"
+          ],
+          [
+            11.1,
+            1.12,
+            "smooth"
+          ],
+          [
+            11.9,
+            0
+          ]
+        ]
+      },
+      "facing": "fixed",
+      "height": 1.3,
+      "width": [
+        1,
+        1
+      ],
+      "spin": 14
+    },
+    {
+      "type": "mesh",
+      "shape": "band",
+      "radius": [
+        2.8,
+        2.8
+      ],
+      "orient": "flat",
+      "position": [
+        0,
+        2.15,
+        4
+      ],
+      "shader": "prismengine:portal_wrap",
+      "color": [
+        "#FF821A80"
+      ],
+      "glow": 0.6,
+      "glowRadius": "wide",
+      "curves": {
+        "size": [
+          [
+            0,
+            0
+          ],
+          [
+            0.25,
+            0.12
+          ],
+          [
+            0.75,
+            1.12,
+            "smooth"
+          ],
+          [
+            1.1,
+            1,
+            "smooth"
+          ],
+          [
+            10.6,
+            1,
+            "smooth"
+          ],
+          [
+            11.1,
+            1.12,
+            "smooth"
+          ],
+          [
+            11.9,
+            0
+          ]
+        ]
+      },
+      "facing": "fixed",
+      "height": 2.5,
+      "width": [
+        0.76,
+        0.76
+      ]
+    },
+    {
+      "type": "sprites",
+      "space": "world",
+      "orient": "flat",
+      "position": [
+        0,
+        2.15,
+        3.85
+      ],
+      "rate": 55,
+      "life": 1.3,
+      "spread": 1.6,
+      "velocity": [
+        0,
+        0.5,
+        -0.6
+      ],
+      "velocityRandom": 2.2,
+      "acceleration": [
+        0,
+        -3.5,
+        0
+      ],
+      "collide": "bounce",
+      "bounce": 0.35,
+      "size": [
+        0.09,
+        0.01
+      ],
+      "color": [
+        "#FFF4C0",
+        "#FF8A1E",
+        "#C0200000"
+      ],
+      "glow": 1.6,
+      "stop": 11.2
+    },
+    {
+      "type": "sprites",
+      "space": "world",
+      "orient": "flat",
+      "position": [
+        0,
+        0.25,
+        3.7
+      ],
+      "rate": 14,
+      "life": 2.4,
+      "spread": 1.2,
+      "velocity": [
+        0,
+        0.9,
+        -0.2
+      ],
+      "turbulence": 2.5,
+      "size": [
+        0.05,
+        0
+      ],
+      "color": [
+        "#FFE090",
+        "#FF500000"
+      ],
+      "glow": 1.4,
+      "stop": 11.2
+    },
+    {
+      "type": "light",
+      "orient": "flat",
+      "position": [
+        0,
+        1.6,
+        3.3
+      ],
+      "color": [
+        "#FF8A28"
+      ],
+      "radius": [
+        9,
+        9
+      ],
+      "intensity": 1.5,
+      "flicker": 0.25,
+      "curves": {
+        "alpha": [
+          [
+            0,
+            0
+          ],
+          [
+            0.7,
+            1.8,
+            "smooth"
+          ],
+          [
+            1.2,
+            1,
+            "smooth"
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            11.9,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "type": "distort",
+      "mode": "heat",
+      "orient": "flat",
+      "position": [
+        0,
+        2.15,
+        4
+      ],
+      "radius": [
+        3,
+        3
+      ],
+      "strength": 0.35,
+      "life": 12
+    },
+    {
+      "type": "mark",
+      "at": "feet",
+      "orient": "flat",
+      "position": [
+        0,
+        0,
+        3.2
+      ],
+      "material": "prismengine:glow",
+      "blend": "add",
+      "radius": [
+        0.5,
+        2.8
+      ],
+      "grow": 0.6,
+      "life": 12,
+      "fade": 1.2,
+      "color": [
+        "#FF7A1870",
+        "#FF7A1870"
+      ]
+    },
+    {
+      "type": "distort",
+      "mode": "wave",
+      "orient": "flat",
+      "position": [
+        0,
+        2.15,
+        4
+      ],
+      "radius": [
+        0.3,
+        7
+      ],
+      "strength": 0.7,
+      "life": 0.7,
+      "start": 0.55
+    },
+    {
+      "type": "sprites",
+      "space": "world",
+      "orient": "flat",
+      "position": [
+        0,
+        2.15,
+        4
+      ],
+      "start": 0.6,
+      "stop": 0.75,
+      "burst": 140,
+      "life": 0.9,
+      "spread": 1.2,
+      "velocityRandom": 7,
+      "drag": 2.5,
+      "size": [
+        0.13,
+        0
+      ],
+      "color": [
+        "#FFFFE0",
+        "#FF7A10",
+        "#80100000"
+      ],
+      "glow": 1.8
+    },
+    {
+      "type": "shake",
+      "strength": 2.2,
+      "start": 0.6,
+      "life": 0.6,
+      "range": 20
+    },
+    {
+      "type": "flash",
+      "color": [
+        "#FFC06070",
+        "#FF801000"
+      ],
+      "start": 0.6,
+      "life": 0.35,
+      "range": 14
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:item.firecharge.use",
+      "pitch": 0.5,
+      "volume": 1.2
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:block.portal.trigger",
+      "pitch": 1.3,
+      "volume": 0.45,
+      "start": 0.1
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:entity.blaze.burn",
+      "pitch": 0.6,
+      "clips": [
+        [
+          1,
+          1.05
+        ],
+        [
+          3.5,
+          3.55
+        ],
+        [
+          6,
+          6.05
+        ],
+        [
+          8.5,
+          8.55
+        ]
+      ]
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:block.fire.extinguish",
+      "pitch": 0.7,
+      "volume": 0.7,
+      "start": 11.1
+    }
+  ]
+}

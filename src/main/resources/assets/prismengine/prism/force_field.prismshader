@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "s": {"type": "shield", "at": [0, 0]},
+    "result": {"type": "material_output", "color": "@s", "tint": "no", "brightness": 1.6, "at": [165, 0]}
+  }
+}

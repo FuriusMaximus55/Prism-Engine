@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "duration": 1.0,
+  "loop": true,
+  "anchor": { "type": "hand" },
+  "layers": [
+    { "type": "beam", "aim": "look", "length": 20, "segments": 24, "jitter": 0.35, "strands": 3,
+      "width": [0.12, 0.12], "color": ["#BFE9FF", "#8FD0FF"], "glow": 2 },
+    { "rate": 90, "life": 0.25, "velocityRandom": 1.2, "size": [0.2, 0.0],
+      "color": ["#FFFFFF", "#4AA8FF00"] }
+  ]
+}

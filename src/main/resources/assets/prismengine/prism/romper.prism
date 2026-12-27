@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "duration": 4.2,
+  "anchor": {
+    "type": "world",
+    "lock": true
+  },
+  "layers": [
+    {
+      "type": "shatter",
+      "at": "feet",
+      "entity": "minecraft:iron_golem",
+      "style": "skin",
+      "hold": 0.8,
+      "life": 4,
+      "speed": 7,
+      "distance": 4
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:entity.iron_golem.damage",
+      "start": 0.8,
+      "volume": 2,
+      "pitch": 0.7,
+      "range": 32
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:entity.generic.explode",
+      "start": 0.8,
+      "volume": 1,
+      "pitch": 1.4,
+      "range": 32
+    },
+    {
+      "type": "shake",
+      "start": 0.8,
+      "strength": 2,
+      "life": 0.5,
+      "range": 32
+    }
+  ]
+}

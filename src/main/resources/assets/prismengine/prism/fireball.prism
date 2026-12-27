@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "duration": 0.3,
+  "anchor": {"type": "hand", "lock": true},
+  "layers": [
+    {"space": "world", "orient": "look", "burst": 1, "life": 3, "velocity": [0, 0, 18], "size": [0.75, 0.75], "color": ["#FFF4C0", "#FFC050"], "glow": 2, "onHit": "prismengine:fireball_impact"},
+    {"shader": "prismengine:igni_flame", "space": "world", "orient": "look", "burst": 28, "life": 3, "spread": 0.18, "velocity": [0, 0, 18], "velocityRandom": 0.35, "size": [0.7, 0.9], "color": ["#FFC040E0", "#FF5000C0", "#C0200080"], "glow": 0.8, "collide": "die"},
+    {"space": "world", "orient": "look", "bursts": [[0, 30], [0.05, 30], [0.1, 30]], "life": 0.9, "spread": 0.15, "velocity": [0, 0, 16], "velocityRandom": 2.2, "drag": 0.5, "size": [0.16, 0.0], "color": ["#FFE080", "#FF6000", "#60100000"], "glow": 1.5, "glowRadius": "tight", "collide": "die"},
+    {"type": "light", "follow": 0, "radius": [7, 7], "color": ["#FFA040"], "intensity": 1.2, "flicker": 18},
+    {"type": "sound", "sound": "minecraft:entity.blaze.shoot", "pitch": 0.6, "range": 32}
+  ]
+}

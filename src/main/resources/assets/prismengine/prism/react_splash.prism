@@ -1,0 +1,4 @@
+{"format":1,"duration":0.4,"anchor":{"type":"world"},"layers":[
+  {"space":"world","orient":"flat","solid":true,"spread":0.3,"velocityRandom":1.6,"burst":16,"life":0.8,"lifeMin":0.45,"velocity":[0,3.6,3],"drag":0.5,"acceleration":[0,-13,0],"size":[0.09,0.05],"sizeRandom":0.5,"color":["#D0E8FFE0","#80B8F0C0","#5090D000"]},
+  {"space":"world","orient":"flat","solid":true,"spread":0.3,"velocityRandom":1.0,"burst":4,"life":0.7,"velocity":[0,0.6,4],"drag":2.5,"size":[0.3,0.9],"color":["#E0F0FF60","#C0D8F028","#A0C0E000"]}
+]}

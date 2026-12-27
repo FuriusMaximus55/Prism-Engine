@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "circle": {"type": "circle", "size": 1.0, "softness": 1.0, "at": [0, 0]},
+    "result": {"type": "material_output", "shape": "@circle", "at": [150, 0]}
+  }
+}

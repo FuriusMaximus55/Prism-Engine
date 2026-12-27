@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "paint": {
+      "type": "code",
+      "code": "vec2 q = uv * 2.0 - 1.0;\n// In parts of the length of the cone: the square reaches 0.55 to every side of its middle\nfloat ahead = 0.5 + q.y * 0.55, across = q.x * 0.55;\nfloat dist = length(vec2(ahead, across));\nfloat angle = atan(across, ahead);\nfloat half_angle = vertexColor.b * 1.5708;\nfloat nearEnd = vertexColor.r, farEnd = vertexColor.g;\nfloat rough = pClouds(uv * 9.0) - 0.5, grain = pClouds(uv * 27.0 + 7.0);\nfloat sideEdge = 1.0 - smoothstep(half_angle * 0.68, half_angle * 1.06, abs(angle) + rough * 0.28);\nfloat lengthEdge = smoothstep(nearEnd - 0.04, nearEnd + 0.12, dist + rough * 0.16)\n    * (1.0 - smoothstep(farEnd - 0.16, farEnd + 0.04, dist + rough * 0.26));\nfloat fan = sideEdge * lengthEdge;\n// Streaks that run away from the hand\nfloat streak = pClouds(vec2(angle * 17.0 + rough * 1.5, dist * 3.5));\nfloat burnt = smoothstep(0.08, 0.62, fan * (0.65 + 0.75 * streak) + (grain - 0.5) * 0.35);\nvec3 color = mix(vec3(0.015, 0.008, 0.005), vec3(0.14, 0.07, 0.035), smoothstep(0.45, 0.8, grain) * (1.0 - fan * 0.5));\n// Pale ash here and there\ncolor = mix(color, vec3(0.20, 0.18, 0.16), smoothstep(0.66, 0.78, pClouds(uv * 17.0 + 3.0)) * 0.7);\nreturn vec4(color, burnt * 0.92);",
+      "at": [
+        0,
+        0
+      ]
+    },
+    "result": {
+      "type": "material_output",
+      "color": "@paint",
+      "tint": "no",
+      "blend": "solid",
+      "at": [
+        165,
+        0
+      ]
+    }
+  }
+}

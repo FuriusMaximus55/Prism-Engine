@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "kind": "screen",
+  "nodes": {
+    "blur": {"type": "blur", "amount": 0.008, "at": [0, 0]},
+    "view": {"type": "view", "at": [0, 135]},
+    "edges": {"type": "edges", "size": 0.9, "at": [0, 270]},
+    "mix": {"type": "mix", "a": "@view", "b": "@blur", "amount": "@edges", "at": [150, 0]},
+    "glow": {"type": "brightness", "image": "@mix", "amount": 1.15, "at": [300, 0]},
+    "result": {"type": "screen_output", "image": "@glow", "at": [450, 0]}
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "kind": "screen",
+  "nodes": {
+    "view": {"type": "view", "at": [0, 0]},
+    "grey": {"type": "grayscale", "image": "@view", "amount": 1, "at": [150, 0]},
+    "bright": {"type": "brightness", "image": "@grey", "amount": 2.2, "at": [300, 0]},
+    "green": {"type": "color", "value": "#4CFF6A", "at": [300, 135]},
+    "tint": {"type": "multiply", "a": "@bright", "b": "@green", "at": [450, 0]},
+    "edges": {"type": "edges", "size": 0.7, "at": [450, 135]},
+    "dark": {"type": "subtract", "a": "@tint", "b": "@edges", "at": [600, 0]},
+    "result": {"type": "screen_output", "image": "@dark", "at": [750, 0]}
+  }
+}

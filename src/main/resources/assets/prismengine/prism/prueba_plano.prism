@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "duration": 4,
+  "loop": true,
+  "anchor": {"type": "world"},
+  "layers": [
+    {"material": "prismengine:runes", "model": "prismengine:plane", "burst": 1, "life": 4, "position": [-1.2, 1.5, 0], "size": [1.4, 1.4], "frames": [4, 4], "fps": 4, "tumble": [0, 90, 0], "color": ["#FFD080FF", "#FFD080FF"], "glow": 0.8},
+    {"material": "prismengine:runes", "model": "prismengine:plane", "burst": 1, "life": 4, "position": [1.2, 1.5, 0], "size": [1.4, 1.4], "frames": [4, 4], "fps": 10, "tumble": [0, 0, 60], "color": ["#80E0FFFF", "#80E0FFFF"], "glow": 1.2}
+  ]
+}

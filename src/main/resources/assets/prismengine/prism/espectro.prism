@@ -1,0 +1,5 @@
+{"format":1,"duration":4,"loop":true,"anchor":{"type":"entity"},"layers":[
+  {"type":"ghost","life":0.45,"interval":0.07,"minSpeed":2,"rim":0.7,"color":["#70C8FFA0","#8040FF00"],"glow":0.8},
+  {"type":"sprites","space":"world","from":"body","minSpeed":2,"rate":30,"life":0.9,"velocityRandom":0.2,"acceleration":[0,0.6,0],
+   "turbulence":2.5,"turbulenceScale":0.8,"size":[0.09,0],"color":["#FFFFFF","#60A0FF","#6030FF00"],"glow":1.2}
+]}

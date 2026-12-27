@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "duration": 1.0,
+  "loop": false,
+  "anchor": {
+    "type": "entity"
+  },
+  "layers": [
+    {
+      "shader": "prismengine:aard_air",
+      "space": "world",
+      "at": "body",
+      "burst": 8,
+      "life": 0.45,
+      "spread": 0.3,
+      "velocityRandom": 2.0,
+      "drag": 3,
+      "size": [
+        0.4,
+        1.2
+      ],
+      "color": [
+        "#E0F4FFC0",
+        "#70B0FF00"
+      ],
+      "glow": 0.5
+    },
+    {
+      "space": "world",
+      "at": "body",
+      "burst": 18,
+      "life": 0.6,
+      "lifeMin": 0.25,
+      "spread": 0.3,
+      "velocity": [
+        0,
+        1,
+        0
+      ],
+      "velocityRandom": 2.5,
+      "drag": 2,
+      "size": [
+        0.06,
+        0
+      ],
+      "color": [
+        "#FFFFFF",
+        "#80C8FF00"
+      ],
+      "glow": 1.4,
+      "glowRadius": "tight"
+    },
+    {
+      "shader": "prismengine:aard_dust",
+      "space": "world",
+      "at": "feet",
+      "burst": 10,
+      "life": 1.0,
+      "spread": 0.4,
+      "position": [
+        0,
+        0.2,
+        0
+      ],
+      "velocity": [
+        0,
+        0.5,
+        0
+      ],
+      "velocityRandom": 1.6,
+      "drag": 3,
+      "size": [
+        0.3,
+        0.9
+      ],
+      "color": [
+        "#B0A49090",
+        "#A0968400"
+      ]
+    }
+  ]
+}

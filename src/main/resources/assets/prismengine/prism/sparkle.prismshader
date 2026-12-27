@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "star": {"type": "star", "points": 4, "size": 1.0, "softness": 0.9, "at": [0, 0]},
+    "core": {"type": "circle", "size": 0.35, "softness": 0.35, "at": [0, 135]},
+    "sum": {"type": "add", "a": "@star", "b": "@core", "at": [150, 0]},
+    "twinkle": {"type": "pulse", "speed": 3, "low": 0.6, "high": 1.8, "at": [150, 135]},
+    "result": {"type": "material_output", "shape": "@sum", "brightness": "@twinkle", "at": [300, 0]}
+  }
+}

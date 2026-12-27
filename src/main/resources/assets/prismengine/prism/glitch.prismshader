@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "kind": "screen",
+  "nodes": {
+    "beat": {"type": "pulse", "speed": 4, "low": 0.0, "high": 0.02, "at": [0, 0]},
+    "split": {"type": "split", "amount": "@beat", "at": [150, 0]},
+    "result": {"type": "screen_output", "image": "@split", "at": [300, 0]}
+  }
+}

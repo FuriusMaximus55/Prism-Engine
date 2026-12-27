@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "kind": "screen",
+  "nodes": {
+    "pix": {"type": "pixelate", "pixels": 180, "at": [0, 0]},
+    "view": {"type": "view", "coords": "@pix", "at": [150, 0]},
+    "result": {"type": "screen_output", "image": "@view", "at": [300, 0]}
+  }
+}

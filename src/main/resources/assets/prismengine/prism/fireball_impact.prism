@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "duration": 1.2,
+  "anchor": {"type": "world"},
+  "layers": [
+    {"shader": "prismengine:igni_flame", "space": "world", "burst": 45, "life": 0.6, "spread": 0.2, "velocityRandom": 6, "drag": 3.5, "size": [0.6, 2.2], "color": ["#FFE090D0", "#FF5800A0", "#80100000"], "glow": 0.9},
+    {"space": "world", "burst": 120, "life": 2.0, "velocity": [0, 4, 0], "velocityRandom": 7, "acceleration": [0, -16, 0], "size": [0.12, 0.02], "color": ["#FFF0B0", "#FF8010", "#80200000"], "glow": 1.8, "glowRadius": "tight", "collide": "bounce", "bounce": 0.45},
+    {"shader": "prismengine:dark_smoke", "space": "world", "burst": 24, "life": 1.8, "spread": 0.5, "velocity": [0, 1, 0], "velocityRandom": 1.5, "drag": 1.5, "size": [0.8, 2.5], "color": ["#FFFFFF00", "#FFFFFF70", "#FFFFFF00"]},
+    {"type": "mesh", "material": "prismengine:energy", "shape": "sphere", "stop": 0.3, "radius": [0.4, 4], "tile": 3, "scroll": 2, "color": ["#FFF0C0CC", "#FF701000"], "glow": 1.2},
+    {"type": "light", "stop": 1.0, "radius": [12, 5], "color": ["#FFD080", "#FF6010C0", "#60100000"], "intensity": 2},
+    {"type": "flash", "color": ["#FFC07070", "#FF600000"], "life": 0.3, "range": 18},
+    {"type": "shake", "strength": 3.5, "frequency": 13, "life": 0.6, "range": 24},
+    {"type": "sound", "sound": "minecraft:entity.generic.explode", "volume": 1.0, "range": 64}
+  ]
+}

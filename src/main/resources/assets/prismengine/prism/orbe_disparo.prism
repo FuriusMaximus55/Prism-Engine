@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "duration": 2,
+  "loop": true,
+  "anchor": {"type": "world"},
+  "layers": [
+    {"burst": 1, "life": 2, "size": [0.6, 0.6], "color": ["#FFFFFF", "#C0A0FF"], "glow": 2},
+    {"space": "world", "rate": 140, "life": 0.45, "spread": 0.12, "velocityRandom": 0.6, "size": [0.35, 0], "color": ["#E0D0FF", "#8040FFC0", "#3010A000"], "glow": 1.3},
+    {"space": "world", "rate": 40, "life": 0.7, "velocityRandom": 2.5, "drag": 4, "size": [0.08, 0], "color": ["#FFFFFF", "#A070FF00"], "glow": 1.8, "glowRadius": "tight"},
+    {"type": "trail", "life": 0.35, "width": [0.35, 0], "color": ["#C0A0FFC0", "#5020C000"], "glow": 1},
+    {"type": "distort", "mode": "lens", "radius": [0.9, 0.9], "strength": 0.5},
+    {"type": "light", "radius": [6, 6], "color": ["#A070FF"], "intensity": 0.9}
+  ]
+}

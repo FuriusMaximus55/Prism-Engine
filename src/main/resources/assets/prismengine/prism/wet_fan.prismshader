@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "paint": {
+      "type": "code",
+      "code": "vec2 q = uv * 2.0 - 1.0;\n// Same frame as the scorch fan, so both cover the same ground\nfloat ahead = 0.5 + q.y * 0.55, across = q.x * 0.55;\nfloat dist = length(vec2(ahead, across));\nfloat angle = atan(across, ahead);\nfloat half_angle = vertexColor.b * 1.5708;\nfloat nearEnd = vertexColor.r, farEnd = vertexColor.g;\nfloat big = pClouds(uv * 5.0 + 2.0) - 0.5, fine = pClouds(uv * 15.0 + 9.0) - 0.5;\nfloat ragged = big * 1.1 + fine * 0.45;\nfloat sideEdge = 1.0 - smoothstep(half_angle * 0.55, half_angle * 1.03, abs(angle) + ragged * 0.55);\nfloat lengthEdge = smoothstep(nearEnd - 0.06, nearEnd + 0.16, dist + ragged * 0.22)\n    * (1.0 - smoothstep(farEnd - 0.2, farEnd + 0.08, dist + ragged * 0.4));\nfloat wet = smoothstep(0.02, 0.5, sideEdge * lengthEdge);\n// Standing water gathers in the hollows and catches the light at its rim\nfloat pool = pClouds(uv * 8.0 + 17.0);\nfloat puddle = smoothstep(0.52, 0.66, pool) * wet;\nfloat rim = exp(-pow((pool - 0.55) * 28.0, 2.0)) * wet;\nfloat glint = smoothstep(0.72, 0.84, pClouds(uv * 30.0 + Time * 0.25)) * puddle;\nvec3 color = mix(vec3(0.10, 0.16, 0.24), vec3(0.16, 0.27, 0.40), puddle);\ncolor = mix(color, vec3(0.55, 0.68, 0.80), clamp(rim * 0.55 + glint, 0.0, 1.0));\nfloat alpha = wet * (0.27 + 0.18 * puddle) + rim * 0.18 + glint * 0.3;\nreturn vec4(color, clamp(alpha, 0.0, 0.8) * vertexColor.a);",
+      "at": [
+        0,
+        0
+      ]
+    },
+    "result": {
+      "type": "material_output",
+      "color": "@paint",
+      "tint": "no",
+      "blend": "solid",
+      "at": [
+        165,
+        0
+      ]
+    }
+  }
+}

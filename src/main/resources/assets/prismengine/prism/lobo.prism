@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "duration": 5.3,
+  "anchor": {
+    "type": "world",
+    "lock": true
+  },
+  "layers": [
+    {
+      "type": "creature",
+      "at": "feet",
+      "orient": "flat",
+      "path": "forward",
+      "life": 5,
+      "gather": 1.3,
+      "disperse": 1.3,
+      "color": [
+        "#BFE8FFA0",
+        "#48A0FF90",
+        "#1838B080"
+      ],
+      "glow": 1.1,
+      "count": 1400,
+      "scale": 2.4,
+      "speed": 9,
+      "height": 0,
+      "size": [
+        0.11,
+        0.11
+      ],
+      "entity": "minecraft:wolf"
+    },
+    {
+      "type": "sprites",
+      "at": "body",
+      "start": 0,
+      "stop": 1.1,
+      "space": "world",
+      "rate": 220,
+      "life": 0.8,
+      "spread": 2.2,
+      "attract": 14,
+      "drag": 2,
+      "size": [
+        0.12,
+        0.03
+      ],
+      "color": [
+        "#FFFFFF",
+        "#3060D000"
+      ],
+      "glow": 1.2
+    },
+    {
+      "type": "mark",
+      "at": "feet",
+      "start": 0,
+      "material": "prismengine:runes",
+      "radius": [
+        0.2,
+        2.6
+      ],
+      "grow": 0.5,
+      "life": 3,
+      "fade": 1.2,
+      "color": [
+        "#9AD8FFD0"
+      ],
+      "blend": "add",
+      "glow": 1,
+      "spin": 60
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:entity.wolf.growl",
+      "start": 0.9,
+      "volume": 2,
+      "pitch": 0.7,
+      "range": 32
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:entity.wolf.pant",
+      "start": 1.3,
+      "volume": 1,
+      "pitch": 0.6,
+      "range": 32
+    },
+    {
+      "type": "shake",
+      "start": 1.3,
+      "strength": 0.8,
+      "life": 0.3,
+      "range": 32
+    }
+  ]
+}

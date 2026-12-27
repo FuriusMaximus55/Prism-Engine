@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "duration": 4,
+  "loop": true,
+  "anchor": {
+    "type": "world"
+  },
+  "layers": [
+    {
+      "type": "mark",
+      "material": "prismengine:circle",
+      "blend": "add",
+      "radius": [
+        0.5,
+        2
+      ],
+      "grow": 0.4,
+      "life": 4.3,
+      "fade": 0.3,
+      "spin": 30,
+      "color": [
+        "#60D0FF",
+        "#8060FF",
+        "#60D0FF"
+      ],
+      "glow": 1
+    },
+    {
+      "type": "sprites",
+      "space": "world",
+      "at": "feet",
+      "rate": 30,
+      "life": 1.4,
+      "ring": 1.8,
+      "velocity": [
+        0,
+        0.8,
+        0
+      ],
+      "size": [
+        0.1,
+        0
+      ],
+      "color": [
+        "#C0F0FF",
+        "#8060FF00"
+      ],
+      "glow": 1.2
+    }
+  ]
+}

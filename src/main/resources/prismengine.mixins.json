@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.furiusmax.prismengine.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["GameRendererMixin", "ItemInHandRendererMixin", "EntityRenderDispatcherMixin", "ItemRendererMixin", "CastingHandMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

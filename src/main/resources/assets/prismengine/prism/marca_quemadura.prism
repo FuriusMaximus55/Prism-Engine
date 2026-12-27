@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "duration": 0.5,
+  "loop": false,
+  "anchor": {
+    "type": "world"
+  },
+  "layers": [
+    {
+      "type": "mark",
+      "material": "prismengine:burn",
+      "radius": [
+        0.6,
+        2
+      ],
+      "grow": 0.2,
+      "life": 10,
+      "fade": 3,
+      "randomRotation": 180,
+      "color": [
+        "#120A06F0"
+      ]
+    },
+    {
+      "type": "mark",
+      "material": "prismengine:burn",
+      "blend": "add",
+      "radius": [
+        0.4,
+        1.4
+      ],
+      "grow": 0.25,
+      "life": 4,
+      "fade": 3,
+      "randomRotation": 180,
+      "color": [
+        "#FFB040",
+        "#FF4A10C0",
+        "#80100000"
+      ],
+      "glow": 1.2
+    },
+    {
+      "type": "sprites",
+      "space": "world",
+      "at": "feet",
+      "burst": 30,
+      "rate": 20,
+      "life": 1.2,
+      "spread": 1,
+      "velocity": [
+        0,
+        1,
+        0
+      ],
+      "velocityRandom": 0.5,
+      "size": [
+        0.08,
+        0
+      ],
+      "color": [
+        "#FFD080",
+        "#FF400000"
+      ],
+      "glow": 1.5
+    }
+  ]
+}

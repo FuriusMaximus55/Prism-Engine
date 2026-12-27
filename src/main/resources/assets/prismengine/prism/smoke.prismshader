@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "drift": {"type": "scroll", "x": 0.1, "y": 0.3, "at": [0, 0]},
+    "noise": {"type": "clouds", "coords": "@drift", "scale": 5, "at": [150, 0]},
+    "mask": {"type": "circle", "size": 1.0, "softness": 0.9, "at": [150, 135]},
+    "both": {"type": "multiply", "a": "@noise", "b": "@mask", "at": [300, 0]},
+    "result": {"type": "material_output", "shape": "@both", "at": [450, 0]}
+  }
+}

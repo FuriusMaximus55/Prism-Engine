@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "bolt": {"type": "electricity", "at": [0, 0]},
+    "result": {"type": "material_output", "color": "@bolt", "tint": "no", "brightness": 1.4, "at": [165, 0]}
+  }
+}

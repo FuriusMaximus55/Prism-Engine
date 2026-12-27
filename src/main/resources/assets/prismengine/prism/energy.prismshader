@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "move": {"type": "scroll", "x": 0.3, "y": 0.2, "at": [0, 0]},
+    "cells": {"type": "cells", "coords": "@move", "scale": 5, "speed": 2, "at": [150, 0]},
+    "cut": {"type": "sharpen", "value": "@cells", "level": 0.82, "softness": 0.15, "at": [300, 0]},
+    "mask": {"type": "circle", "size": 1.0, "softness": 0.5, "at": [300, 135]},
+    "both": {"type": "multiply", "a": "@cut", "b": "@mask", "at": [450, 0]},
+    "result": {"type": "material_output", "shape": "@both", "brightness": 2.0, "at": [600, 0]}
+  }
+}

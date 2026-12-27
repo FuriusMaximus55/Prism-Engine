@@ -1,0 +1,11 @@
+{"format":1,"duration":4,"loop":false,"anchor":{"type":"world","offset":[0,1,0]},"layers":[
+  {"type":"fog","radius":[0.8,3.8],"density":2.2,"softness":0.5,"noise":0.85,"noiseScale":0.9,"drift":[0,0.7,0],
+   "emission":0,"color":["#5A4A44","#3C3A3A","#30303000"],"fade":0.15,
+   "curves":{"size":[[0,0.4],[0.25,0.85,"smooth"],[4,1.1]]}},
+  {"type":"sprites","space":"world","burst":80,"life":0.9,"velocityRandom":6,"drag":3,"size":[0.5,0],"soft":0.4,
+   "color":["#FFF2C0","#FF7A20","#80100000"],"glow":1.4},
+  {"type":"light","stop":0.8,"color":["#FF9030","#FF400000"],"radius":[9,4],"intensity":2},
+  {"type":"distort","mode":"wave","radius":[0.5,7],"life":0.5,"strength":1},
+  {"type":"sound","sound":"minecraft:entity.generic.explode","volume":0.8,"range":32},
+  {"type":"shake","strength":2,"range":20}
+]}

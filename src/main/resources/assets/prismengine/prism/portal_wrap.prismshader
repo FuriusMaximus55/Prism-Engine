@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "paint": {
+      "type": "code",
+      "code": "float deep = abs(uv.y * 2.0 - 1.0);\nfloat flow = uv.x + (uv.y - 0.5) * 0.22 - Time * 0.11;\nfloat noise[3];\nfor (int k = 0; k < 3; k++) {\n    float around = k == 0 ? 13.0 : k == 1 ? 29.0 : 61.0;\n    float along = k == 0 ? 1.6 : k == 1 ? 2.8 : 4.0;\n    float rush = k == 0 ? 0.9 : k == 1 ? 1.7 : 2.6;\n    float total = 0.0, weight = 0.62;\n    for (int o = 0; o < 3; o++) {\n        float n = around * exp2(float(o));\n        vec2 q = vec2(fract(flow + float(k) * 0.37) * n, (deep * along - Time * rush) * exp2(float(o)));\n        vec2 i = floor(q), f = fract(q);\n        f = f * f * (3.0 - 2.0 * f);\n        float x0 = mod(i.x, n), x1 = mod(i.x + 1.0, n);\n        total += weight * mix(mix(pHash(vec2(x0, i.y)), pHash(vec2(x1, i.y)), f.x),\n                              mix(pHash(vec2(x0, i.y + 1.0)), pHash(vec2(x1, i.y + 1.0)), f.x), f.y);\n        weight *= 0.42;\n    }\n    noise[k] = total / 0.9886;\n}\nfloat wide = noise[0], fine = noise[1], thread = noise[2];\nfloat body = smoothstep(0.28, 0.74, wide * 0.68 + fine * 0.32);\nfloat streak = smoothstep(0.52, 0.86, fine * 0.55 + thread * 0.45);\nfloat edge = 1.0 - smoothstep(0.25 + 0.55 * body, 0.55 + 0.45 * body, deep);\nfloat heat = edge * (0.42 + 0.62 * body + 0.45 * streak) * (1.0 - 0.3 * deep);\nvec3 tint = vertexColor.rgb;\nvec3 dark = tint * vec3(0.55, 0.22, 0.12);\nvec3 light = mix(tint, vec3(1.0, 0.97, 0.80), 0.85);\nvec3 color = heat < 0.55 ? mix(dark, tint, heat / 0.55) : mix(tint, light, clamp((heat - 0.55) / 0.55, 0.0, 1.0));\nreturn vec4(color, clamp(heat, 0.0, 1.0));",
+      "at": [
+        165,
+        0
+      ]
+    },
+    "result": {
+      "type": "material_output",
+      "color": "@paint",
+      "tint": "no",
+      "blend": "glow",
+      "at": [
+        330,
+        0
+      ]
+    }
+  }
+}

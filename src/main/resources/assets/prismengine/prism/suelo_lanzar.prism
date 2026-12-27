@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "duration": 5.5,
+  "anchor": {
+    "type": "world",
+    "lock": true
+  },
+  "layers": [
+    {
+      "type": "debris",
+      "at": "feet",
+      "life": 5,
+      "count": 45,
+      "radius": [
+        1.6,
+        5.5
+      ],
+      "height": 2.2,
+      "gather": 1.1,
+      "drop": 2.6,
+      "release": "throw",
+      "speed": 18,
+      "spin": 50,
+      "size": [
+        0.3,
+        0.95
+      ],
+      "orient": "look"
+    },
+    {
+      "type": "mark",
+      "at": "feet",
+      "start": 0.15,
+      "material": "prismengine:crack",
+      "radius": [
+        0.2,
+        5.5
+      ],
+      "grow": 0.5,
+      "life": 8,
+      "fade": 1.2,
+      "color": [
+        "#140C08D0"
+      ]
+    },
+    {
+      "type": "mark",
+      "at": "feet",
+      "start": 0.15,
+      "material": "prismengine:crack",
+      "radius": [
+        0.2,
+        5.2
+      ],
+      "grow": 0.5,
+      "life": 5,
+      "fade": 1.2,
+      "color": [
+        "#FFB060D0"
+      ],
+      "blend": "add",
+      "glow": 1
+    },
+    {
+      "type": "sprites",
+      "at": "feet",
+      "start": 0,
+      "stop": 0.8,
+      "space": "world",
+      "rate": 120,
+      "life": 1.2,
+      "spread": 4.5,
+      "velocity": [
+        0,
+        0.8,
+        0
+      ],
+      "velocityRandom": 0.7,
+      "drag": 1.5,
+      "size": [
+        0.25,
+        0.9
+      ],
+      "color": [
+        "#B09A78C0",
+        "#8A785E00"
+      ]
+    },
+    {
+      "type": "sprites",
+      "at": "feet",
+      "start": 0.2,
+      "stop": 2.6,
+      "space": "world",
+      "rate": 90,
+      "life": 1.4,
+      "spread": 4,
+      "velocity": [
+        0,
+        2,
+        0
+      ],
+      "velocityRandom": 0.5,
+      "size": [
+        0.09,
+        0.02
+      ],
+      "color": [
+        "#FFE2A0",
+        "#FF7A2000"
+      ],
+      "glow": 1.3
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:entity.warden.emerge",
+      "start": 0,
+      "volume": 1.2,
+      "pitch": 1.3,
+      "range": 32
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:block.gravel.break",
+      "start": 0.2,
+      "volume": 2,
+      "pitch": 0.5,
+      "range": 32
+    },
+    {
+      "type": "shake",
+      "start": 0,
+      "strength": 1.2,
+      "life": 2.6,
+      "range": 32
+    },
+    {
+      "type": "camera",
+      "start": 0.1,
+      "fov": 5,
+      "roll": 0,
+      "life": 0.6,
+      "who": "near",
+      "range": 32
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:entity.ender_dragon.flap",
+      "start": 2.6,
+      "volume": 2,
+      "pitch": 0.7,
+      "range": 32
+    },
+    {
+      "type": "shake",
+      "start": 2.6,
+      "strength": 2,
+      "life": 0.4,
+      "range": 32
+    },
+    {
+      "type": "camera",
+      "start": 2.6,
+      "fov": 8,
+      "roll": 0,
+      "life": 0.4,
+      "who": "near",
+      "range": 32
+    },
+    {
+      "type": "distort",
+      "mode": "wave",
+      "start": 2.6,
+      "radius": [
+        0.5,
+        7
+      ],
+      "life": 0.5,
+      "strength": 0.9,
+      "at": "body"
+    }
+  ]
+}

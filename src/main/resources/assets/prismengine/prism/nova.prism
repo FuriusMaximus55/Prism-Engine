@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "duration": 1.0,
+  "anchor": { "type": "entity" },
+  "layers": [
+    { "glow": 1, "burst": 400, "life": 0.9, "velocityRandom": 5, "acceleration": [0, -3, 0],
+      "size": [0.22, 0.0], "color": ["#FFFFFF", "#FF4FD8DD", "#3A2BFF00"] },
+    {"type": "sound", "sound": "minecraft:entity.firework_rocket.large_blast", "volume": 1.0, "range": 40},
+    {"type": "flash", "color": ["#FFD0F060", "#FF60E000"], "life": 0.25, "range": 14},
+    {"type": "shake", "strength": 1.5, "life": 0.35, "range": 16},
+    {"type": "light", "at": "body", "radius": [9, 5], "color": ["#FF90F0", "#8040FF80", "#20008000"], "intensity": 1.5}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "duration": 3.0,
+  "loop": true,
+  "anchor": { "type": "hand", "side": "main" },
+  "layers": [
+    { "glow": 1.2, "glowRadius": "tight", "rate": 140, "life": 0.45, "spread": 0.06, "velocity": [0, 0.8, 0], "velocityRandom": 0.2,
+      "size": [0.3, 0.03], "color": ["#E8FBFFCC", "#3AA8FFAA", "#4B00C800"] },
+    { "space": "world", "material": "prismengine:star", "rate": 45, "life": 0.7, "velocityRandom": 0.3,
+      "size": [0.12, 0.0], "color": ["#FFFFFF", "#6FD8FF00"] },
+    { "at": "feet", "rate": 220, "life": 0.6, "ring": 1.2, "orbit": 120,
+      "size": [0.18, 0.05], "color": ["#46C8FFAA", "#7A3CFF00"] },
+    { "at": "feet", "material": "prismengine:star", "rate": 35, "life": 1.6, "ring": 0.9, "orbit": 200,
+      "velocity": [0, 1.4, 0], "size": [0.22, 0.0], "color": ["#FFFFFF", "#C77DFFDD", "#7A3CFF00"] },
+    { "at": "feet", "glow": 1.5, "glowRadius": "wide", "burst": 180, "life": 0.55, "ring": 0.2, "radial": 6,
+      "size": [0.35, 0.05], "color": ["#FFFFFFDD", "#46C8FF00"] },
+    { "at": "body", "start": 1.5, "stop": 2.2, "rate": 90, "life": 0.8, "spread": 0.5,
+      "velocity": [0, 0.6, 0], "size": [0.45, 0.1], "color": ["#7A3CFF44", "#46C8FF00"] }
+  ]
+}

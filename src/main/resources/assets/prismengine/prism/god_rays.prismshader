@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "r": {"type": "rays", "at": [0, 0]},
+    "result": {"type": "material_output", "color": "@r", "tint": "no", "at": [165, 0]}
+  }
+}

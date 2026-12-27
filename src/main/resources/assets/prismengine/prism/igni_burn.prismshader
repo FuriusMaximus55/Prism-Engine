@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "fire": {"type": "flames", "speed": 2.2, "turbulence": 0.8, "size": 1.25, "dark": "#5A0A00", "middle": "#FF5200", "light": "#FFD060", "at": [0, 0]},
+    "result": {"type": "material_output", "color": "@fire", "brightness": 1.1, "tint": "no", "at": [165, 0]}
+  }
+}

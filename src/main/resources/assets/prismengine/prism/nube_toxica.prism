@@ -1,0 +1,6 @@
+{"format":1,"duration":6,"loop":true,"anchor":{"type":"world","offset":[0,1.4,0]},"layers":[
+  {"type":"fog","radius":[2.8,2.8],"density":1.4,"softness":0.55,"noise":0.8,"noiseScale":1.1,
+   "drift":[0.1,0.35,0],"emission":0,"color":["#5C9E38"],"fade":1},
+  {"type":"sprites","space":"world","rate":18,"life":1.8,"spread":1.6,"velocity":[0,0.4,0],"turbulence":2,
+   "size":[0.1,0],"solid":true,"soft":0.3,"color":["#B8D860C0","#48902000"]}
+]}

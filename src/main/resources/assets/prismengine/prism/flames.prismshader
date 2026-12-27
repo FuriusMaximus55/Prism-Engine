@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "fire": {"type": "flames", "at": [0, 0]},
+    "result": {"type": "material_output", "color": "@fire", "tint": "no", "at": [165, 0]}
+  }
+}

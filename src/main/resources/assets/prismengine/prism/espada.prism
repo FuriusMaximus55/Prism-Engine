@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "duration": 5.0,
+  "loop": true,
+  "anchor": { "type": "hand" },
+  "bind": { "hold": "item", "items": ["#minecraft:swords"] },
+  "layers": [
+    { "type": "trail", "life": 0.4, "width": [0.4, 0.0], "glow": 1.5,
+      "color": ["#FFFFFFEE", "#46C8FFAA", "#2A3BFF00"] },
+    { "rate": 30, "life": 0.4, "spread": 0.08, "velocity": [0, 0.5, 0], "size": [0.12, 0.0],
+      "material": "prismengine:star", "color": ["#FFFFFF", "#46C8FF00"] }
+  ]
+}

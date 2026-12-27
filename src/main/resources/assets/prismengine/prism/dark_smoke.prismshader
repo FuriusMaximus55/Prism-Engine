@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "where": {"type": "unique", "at": [0, 0]},
+    "noise": {"type": "clouds", "coords": "@where", "scale": 4, "flow": 0.4, "at": [165, 0]},
+    "mask": {"type": "circle", "size": 1.0, "softness": 0.9, "at": [165, 140]},
+    "both": {"type": "multiply", "a": "@noise", "b": "@mask", "at": [330, 0]},
+    "grey": {"type": "color", "value": "#2A2630", "at": [330, 140]},
+    "result": {"type": "material_output", "color": "@grey", "shape": "@both", "brightness": 1, "tint": "no", "blend": "solid", "at": [495, 0]}
+  }
+}

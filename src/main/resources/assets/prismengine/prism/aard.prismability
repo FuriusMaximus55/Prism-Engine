@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "animation": "prismengine:igni_cast",
+  "cooldown": 1.2,
+  "actions": [
+    {
+      "at": 0,
+      "type": "prism",
+      "prism": "prismengine:aard_charge",
+      "hand": "off"
+    },
+    {
+      "at": 0.15,
+      "type": "prism",
+      "prism": "prismengine:aard_sign",
+      "hand": "off"
+    },
+    {
+      "at": 0.45,
+      "type": "prism",
+      "prism": "prismengine:aard",
+      "hand": "off"
+    },
+    {
+      "at": 0.45,
+      "type": "push",
+      "range": 7,
+      "angle": 34,
+      "strength": 1.7,
+      "lift": 0.42
+    },
+    {
+      "at": 0.45,
+      "type": "event",
+      "name": "aard_release"
+    }
+  ]
+}

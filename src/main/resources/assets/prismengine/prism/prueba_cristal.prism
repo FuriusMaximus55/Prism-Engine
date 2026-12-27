@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "duration": 4,
+  "loop": true,
+  "anchor": {"type": "world"},
+  "layers": [
+    {"model": "prismengine:crystal", "burst": 1, "life": 4, "position": [0, 1.6, 0], "size": [1.4, 1.4], "tumble": [0, 60, 0], "color": ["#C8F4FFFF", "#C8F4FFFF"], "glow": 1.2},
+    {"model": "prismengine:crystal", "burst": 6, "life": 4, "position": [0, 1.4, 0], "ring": 1.3, "orbit": 90, "size": [0.5, 0.5], "tumble": [0, 180, 0], "color": ["#D8A0FFE0", "#D8A0FFE0"], "glow": 1},
+    {"space": "world", "rate": 20, "life": 1.2, "position": [0, 1.6, 0], "spread": 1, "velocity": [0, 0.5, 0], "size": [0.1, 0], "color": ["#FFFFFF", "#60C0FF00"], "glow": 1.5, "glowRadius": "tight"},
+    {"type": "light", "position": [0, 1.6, 0], "radius": [6, 6], "color": ["#90D0FF"], "intensity": 0.9}
+  ]
+}

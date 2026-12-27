@@ -1,0 +1,5 @@
+{"format":1,"animation":"prismengine:igni_cast","cooldown":1.5,
+ "actions":[
+  {"at":0.3,"type":"prism","prism":"prismengine:arco","target":"chain","hand":"off","range":18,"jumps":4,"radius":6},
+  {"at":0.3,"type":"event","name":"lightning_release"}
+ ]}

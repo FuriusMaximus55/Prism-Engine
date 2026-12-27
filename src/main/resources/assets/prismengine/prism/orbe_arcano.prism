@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "duration": 4.0,
+  "loop": false,
+  "anchor": { "type": "world", "motion": [0, 0.25, 0] },
+  "layers": [
+    { "glow": 1.5, "rate": 60, "life": 0.3, "size": [0.9, 0.5], "color": ["#6FD8FF55", "#7A3CFF00"] },
+    { "space": "world", "rate": 120, "life": 1.2, "spread": 0.15, "velocityRandom": 0.4,
+      "size": [0.16, 0.0], "color": ["#FFFFFF", "#46C8FFCC", "#8A2BE200"] }
+  ]
+}

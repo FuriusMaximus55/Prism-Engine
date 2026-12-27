@@ -1,0 +1,7 @@
+{"format":1,"duration":4,"loop":true,"anchor":{"type":"hand","side":"off","firstPersonScale":0.4},"layers":[
+  {"position":[0,0.18,0],"rate":45,"life":0.22,"size":[0.6,0.3],"color":["#FFFFFF","#A070FFA0","#3010A000"],"glow":2},
+  {"position":[0,0.18,0],"rate":26,"life":0.35,"spread":0.05,"velocityRandom":1.1,"size":[0.07,0.0],"color":["#FFFFFF","#A070FF00"],"glow":1.8,"glowRadius":"tight"},
+  {"position":[0,0.18,0],"rate":30,"life":0.5,"ring":0.34,"orbit":540,"size":[0.08,0.0],"color":["#E0D0FF","#8040FF00"],"glow":1.5},
+  {"type":"light","radius":[5,5],"color":["#B080FF"],"intensity":1.1,"flicker":0.25},
+  {"type":"sound","sound":"minecraft:block.amethyst_block.chime","volume":1.0,"pitch":1.3,"range":20}
+]}

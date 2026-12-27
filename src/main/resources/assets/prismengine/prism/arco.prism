@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "duration": 0.45,
+  "anchor": {"type": "hand"},
+  "layers": [
+    {"type": "beam", "aim": "look", "length": 16, "segments": 26, "jitter": 0.32, "strands": 3, "flicker": 24,
+     "width": [0.14, 0.02], "color": ["#FFFFFF", "#8FD0FF00"], "glow": 2.5},
+    {"type": "beam", "aim": "look", "length": 16, "segments": 10, "jitter": 0.7, "strands": 2, "flicker": 30,
+     "width": [0.05, 0.0], "color": ["#BFE9FF", "#4AA8FF00"], "glow": 1.5},
+    {"at": "target", "space": "world", "burst": 26, "life": 0.4, "velocityRandom": 4, "size": [0.16, 0.0],
+     "color": ["#FFFFFF", "#4AA8FF00"], "glow": 2},
+    {"rate": 70, "life": 0.2, "velocityRandom": 1.4, "size": [0.14, 0.0],
+     "color": ["#FFFFFF", "#4AA8FF00"]},
+    {"type": "sound", "sound": "minecraft:entity.lightning_bolt.impact", "volume": 0.4, "pitch": 1.8}
+  ]
+}

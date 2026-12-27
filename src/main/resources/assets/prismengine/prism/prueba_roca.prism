@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "duration": 3,
+  "loop": true,
+  "anchor": {"type": "world"},
+  "layers": [
+    {"model": "prismengine:rock", "solid": true, "burst": 1, "life": 3, "position": [0, 2.2, 0], "size": [1, 1], "tumble": [25, 45, 0], "color": ["#A89C90FF", "#A89C90FF"]},
+    {"model": "prismengine:rock", "solid": true, "space": "world", "rate": 8, "life": 2.5, "position": [0, 1.8, 0], "velocity": [0, 3, 0], "velocityRandom": 2, "acceleration": [0, -12, 0], "randomRotation": 180, "tumble": [180, 120, 0], "size": [0.3, 0.22], "color": ["#8C8078FF", "#8C8078FF", "#8C807800"], "collide": "bounce", "bounce": 0.45}
+  ]
+}

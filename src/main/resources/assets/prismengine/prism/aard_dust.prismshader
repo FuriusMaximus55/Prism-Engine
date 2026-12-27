@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "paint": {
+      "type": "code",
+      "code": "float seed = particleRandom * 29.0;\nvec2 p = uv * 2.0 - 1.0;\nfloat dist = length(p);\nfloat n = pFbm(p * 2.2 + vec2(seed, seed * 0.37 - Time * 0.3), 4.0, 0.55);\nfloat alpha = smoothstep(0.3, 0.75, n) * (1.0 - smoothstep(0.4, 1.0, dist));\nreturn vec4(vertexColor.rgb * (0.8 + 0.4 * n), alpha * vertexColor.a);",
+      "at": [
+        0,
+        0
+      ]
+    },
+    "result": {
+      "type": "material_output",
+      "color": "@paint",
+      "tint": "no",
+      "blend": "solid",
+      "at": [
+        165,
+        0
+      ]
+    }
+  }
+}

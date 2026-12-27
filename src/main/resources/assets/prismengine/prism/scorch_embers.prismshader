@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "paint": {
+      "type": "code",
+      "code": "vec2 q = uv * 2.0 - 1.0;\n// In parts of the length of the cone: the square reaches 0.55 to every side of its middle\nfloat ahead = 0.5 + q.y * 0.55, across = q.x * 0.55;\nfloat dist = length(vec2(ahead, across));\nfloat angle = atan(across, ahead);\nfloat half_angle = vertexColor.b * 1.5708;\nfloat nearEnd = vertexColor.r, farEnd = vertexColor.g;\nfloat rough = pClouds(uv * 9.0) - 0.5, grain = pClouds(uv * 27.0 + 7.0);\nfloat sideEdge = 1.0 - smoothstep(half_angle * 0.68, half_angle * 1.06, abs(angle) + rough * 0.28);\nfloat lengthEdge = smoothstep(nearEnd - 0.04, nearEnd + 0.12, dist + rough * 0.16)\n    * (1.0 - smoothstep(farEnd - 0.16, farEnd + 0.04, dist + rough * 0.26));\nfloat fan = sideEdge * lengthEdge;\n// Streaks that run away from the hand\nfloat streak = pClouds(vec2(angle * 17.0 + rough * 1.5, dist * 3.5));\nfloat ridge = 1.0 - abs(pClouds(uv * 14.0 + 11.0) * 2.0 - 1.0);\nfloat cracks = smoothstep(0.86, 0.99, ridge);\nfloat specks = smoothstep(0.68, 0.82, pClouds(uv * 33.0 + 21.0));\nfloat flicker = 0.7 + 0.3 * sin(Time * 9.0 + pClouds(uv * 11.0) * 30.0);\nfloat heat = smoothstep(0.05, 0.6, fan) * (cracks * 0.9 + specks * 0.7) * flicker * (0.45 + 0.8 * streak);\n// The rim of the burn keeps glowing longest\nheat += exp(-pow((fan - 0.22) * 9.0, 2.0)) * smoothstep(0.45, 0.75, grain) * 0.55 * flicker;\nvec3 color = mix(vec3(0.8, 0.12, 0.02), vec3(1.0, 0.72, 0.25), clamp(heat, 0.0, 1.0));\nreturn vec4(color, clamp(heat, 0.0, 1.0));",
+      "at": [
+        0,
+        0
+      ]
+    },
+    "result": {
+      "type": "material_output",
+      "color": "@paint",
+      "tint": "no",
+      "blend": "glow",
+      "at": [
+        165,
+        0
+      ]
+    }
+  }
+}

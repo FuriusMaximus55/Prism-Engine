@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "rise": {"type": "scroll", "y": 1.4, "at": [0, 0]},
+    "noise": {"type": "clouds", "coords": "@rise", "scale": 4, "at": [150, 0]},
+    "bend": {"type": "distort", "by": "@noise", "amount": 0.45, "at": [300, 0]},
+    "flame": {"type": "circle", "coords": "@bend", "size": 0.85, "softness": 0.8, "at": [450, 0]},
+    "colors": {"type": "colorize", "value": "@flame", "dark": "#801000", "middle": "#FF6A00", "light": "#FFF2A0", "at": [600, 0]},
+    "result": {"type": "material_output", "color": "@colors", "shape": "@flame", "brightness": 1.4, "tint": "no", "at": [750, 0]}
+  }
+}

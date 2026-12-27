@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "duration": 8,
+  "anchor": {
+    "type": "world",
+    "lock": true
+  },
+  "layers": [
+    {
+      "type": "mark",
+      "at": "feet",
+      "material": "prismengine:pit",
+      "radius": [
+        1,
+        4
+      ],
+      "grow": 0.35,
+      "life": 8,
+      "fade": 1.6,
+      "color": [
+        "#2A8CD0"
+      ],
+      "depth": 4,
+      "inside": "water",
+      "randomRotation": 180
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:entity.warden.sonic_boom",
+      "start": 0,
+      "volume": 0.8,
+      "pitch": 0.5,
+      "range": 32
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:block.deepslate.break",
+      "start": 0,
+      "volume": 3,
+      "pitch": 0.5,
+      "range": 32
+    },
+    {
+      "type": "shake",
+      "start": 0,
+      "strength": 2,
+      "life": 0.6,
+      "range": 32
+    },
+    {
+      "type": "sprites",
+      "at": "feet",
+      "bursts": [
+        [
+          0.05,
+          70
+        ]
+      ],
+      "space": "world",
+      "life": 1.2,
+      "ring": 1.5,
+      "radial": 5,
+      "velocity": [
+        0,
+        1,
+        0
+      ],
+      "velocityRandom": 1,
+      "drag": 2,
+      "size": [
+        0.3,
+        1.1
+      ],
+      "color": [
+        "#8A7A66C0",
+        "#6A5E5000"
+      ]
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:entity.generic.splash",
+      "start": 0.1,
+      "volume": 2,
+      "pitch": 0.6,
+      "range": 32
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "age": {"type": "age", "at": [0, 0]},
+    "where": {"type": "unique", "at": [0, 140]},
+    "disc": {"type": "circle", "size": 0.95, "softness": 0.3, "at": [0, 280]},
+    "gone": {"type": "dissolve", "image": "@disc", "amount": "@age", "coords": "@where", "at": [165, 0]},
+    "result": {"type": "material_output", "color": "@gone", "shape": "@disc", "tint": "no", "at": [330, 0]}
+  }
+}

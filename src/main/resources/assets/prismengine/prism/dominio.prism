@@ -1,0 +1,232 @@
+{
+  "format": 1,
+  "duration": 12,
+  "anchor": {
+    "type": "world"
+  },
+  "layers": [
+    {
+      "type": "domain",
+      "at": "feet",
+      "start": 0.4,
+      "life": 11,
+      "radius": [
+        12,
+        12
+      ],
+      "grow": 0.9,
+      "fade": 2.2,
+      "color": [
+        "#9B5CFF"
+      ]
+    },
+    {
+      "type": "mark",
+      "at": "feet",
+      "start": 0.2,
+      "material": "prismengine:runes",
+      "radius": [
+        0.2,
+        4.5
+      ],
+      "grow": 1,
+      "life": 11,
+      "fade": 1.2,
+      "color": [
+        "#C9A0FFE0"
+      ],
+      "blend": "add",
+      "glow": 1.2,
+      "spin": 14
+    },
+    {
+      "type": "mark",
+      "at": "feet",
+      "start": 0.4,
+      "material": "prismengine:circle",
+      "radius": [
+        0.2,
+        11.6
+      ],
+      "grow": 0.9,
+      "life": 10.8,
+      "fade": 1.2,
+      "color": [
+        "#8A4DFFB0"
+      ],
+      "blend": "add",
+      "glow": 0.9
+    },
+    {
+      "type": "sprites",
+      "at": "body",
+      "start": 0,
+      "stop": 0.4,
+      "space": "world",
+      "rate": 500,
+      "life": 0.5,
+      "spread": 3,
+      "attract": 22,
+      "drag": 3,
+      "size": [
+        0.16,
+        0.04
+      ],
+      "color": [
+        "#E8D4FF",
+        "#8A4DFF00"
+      ],
+      "glow": 1.5
+    },
+    {
+      "type": "sprites",
+      "at": "feet",
+      "start": 1,
+      "stop": 10,
+      "space": "world",
+      "rate": 45,
+      "life": 3,
+      "spread": 9,
+      "velocity": [
+        0,
+        0.5,
+        0
+      ],
+      "velocityRandom": 0.2,
+      "turbulence": 0.8,
+      "size": [
+        0.1,
+        0.02
+      ],
+      "color": [
+        "#D9BBFF",
+        "#6A2DFF00"
+      ],
+      "glow": 1.2
+    },
+    {
+      "type": "light",
+      "at": "body",
+      "start": 0.4,
+      "stop": 10.8,
+      "color": [
+        "#A070FF"
+      ],
+      "radius": [
+        10,
+        10
+      ]
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:block.beacon.activate",
+      "start": 0,
+      "volume": 1.5,
+      "pitch": 0.6,
+      "range": 32
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:entity.warden.sonic_boom",
+      "start": 0.4,
+      "volume": 1,
+      "pitch": 0.7,
+      "range": 32
+    },
+    {
+      "type": "shake",
+      "start": 0.4,
+      "strength": 2.2,
+      "life": 0.7,
+      "range": 32
+    },
+    {
+      "type": "camera",
+      "start": 0.4,
+      "fov": 10,
+      "roll": 0,
+      "life": 0.7,
+      "who": "near",
+      "range": 32
+    },
+    {
+      "type": "flash",
+      "start": 0.4,
+      "color": [
+        "#C9A0FF90",
+        "#C9A0FF00"
+      ],
+      "life": 0.35,
+      "range": 32
+    },
+    {
+      "type": "distort",
+      "mode": "wave",
+      "start": 0.4,
+      "radius": [
+        0.5,
+        14
+      ],
+      "life": 0.8,
+      "strength": 1.1,
+      "at": "body"
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:block.glass.break",
+      "start": 9.2,
+      "volume": 1.2,
+      "pitch": 1.4,
+      "range": 32
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:block.amethyst_cluster.break",
+      "start": 9.5,
+      "volume": 2,
+      "pitch": 0.6,
+      "range": 32
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:block.glass.break",
+      "start": 9.97,
+      "volume": 3,
+      "pitch": 0.6,
+      "range": 32
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:block.glass.break",
+      "start": 9.97,
+      "volume": 3,
+      "pitch": 1.0,
+      "range": 32
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:block.amethyst_block.break",
+      "start": 10.07,
+      "volume": 3,
+      "pitch": 0.7,
+      "range": 32
+    },
+    {
+      "type": "shake",
+      "start": 9.97,
+      "strength": 1.8,
+      "life": 0.5,
+      "range": 32
+    },
+    {
+      "type": "flash",
+      "start": 9.97,
+      "color": [
+        "#E8D4FF70",
+        "#E8D4FF00"
+      ],
+      "life": 0.35,
+      "range": 32
+    }
+  ]
+}

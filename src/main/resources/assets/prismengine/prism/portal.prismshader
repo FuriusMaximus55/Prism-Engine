@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "twist": {"type": "swirl", "twist": 8, "speed": 2, "at": [0, 0]},
+    "noise": {"type": "clouds", "coords": "@twist", "scale": 6, "at": [150, 0]},
+    "cut": {"type": "sharpen", "value": "@noise", "level": 0.5, "softness": 0.2, "at": [300, 0]},
+    "mask": {"type": "circle", "size": 0.95, "softness": 0.45, "at": [300, 135]},
+    "both": {"type": "multiply", "a": "@cut", "b": "@mask", "at": [450, 0]},
+    "colors": {"type": "colorize", "value": "@both", "dark": "#12002E", "middle": "#7A2BFF", "light": "#D9C2FF", "at": [600, 0]},
+    "result": {"type": "material_output", "color": "@colors", "shape": "@mask", "brightness": 1.5, "tint": "no", "at": [750, 0]}
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "duration": 4.2,
+  "anchor": {
+    "type": "world",
+    "lock": true
+  },
+  "layers": [
+    {
+      "type": "shatter",
+      "at": "feet",
+      "entity": "target",
+      "style": "ice",
+      "hold": 1.2,
+      "life": 4,
+      "hide": true
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:block.powder_snow.place",
+      "start": 0,
+      "volume": 2,
+      "pitch": 0.6,
+      "range": 32
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:block.glass.break",
+      "start": 1.2,
+      "volume": 3,
+      "pitch": 0.8,
+      "range": 32
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:block.amethyst_cluster.break",
+      "start": 1.2,
+      "volume": 3,
+      "pitch": 0.7,
+      "range": 32
+    },
+    {
+      "type": "shake",
+      "start": 1.2,
+      "strength": 1.4,
+      "life": 0.35,
+      "range": 32
+    }
+  ]
+}

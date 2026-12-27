@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "duration": 5.0,
+  "loop": true,
+  "anchor": { "type": "hand" },
+  "layers": [
+    { "type": "trail", "life": 0.45, "width": [0.45, 0.0],
+      "color": ["#FFFFFFEE", "#FF4FD8AA", "#5A2BFF00"], "glow": 1.8 },
+    { "rate": 40, "life": 0.3, "size": [0.25, 0.05], "color": ["#FFD0F5", "#7A3CFF00"] }
+  ]
+}

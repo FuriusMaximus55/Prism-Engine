@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "duration": 0.9,
+  "anchor": {"type": "world"},
+  "layers": [
+    {"type": "distort", "mode": "wave", "radius": [0.3, 6], "strength": 1.2, "thickness": 0.4, "life": 0.6},
+    {"burst": 1, "life": 0.25, "size": [3.5, 0.5], "color": ["#FFFFFF", "#9060FF00"], "glow": 2.5},
+    {"space": "world", "burst": 90, "life": 0.7, "velocityRandom": 9, "drag": 5, "size": [0.2, 0], "color": ["#F0E8FF", "#9050FF", "#3010A000"], "glow": 1.8},
+    {"type": "mesh", "material": "prismengine:energy", "shape": "sphere", "stop": 0.3, "radius": [0.3, 2.4], "color": ["#D0B0FFB0", "#6030FF00"], "glow": 1},
+    {"type": "light", "radius": [10, 3], "stop": 0.5, "color": ["#C0A0FF", "#6030FF00"], "intensity": 1.6},
+    {"type": "shake", "strength": 2.2, "life": 0.35, "range": 20},
+    {"type": "sound", "sound": "minecraft:entity.generic.explode", "volume": 0.6, "pitch": 1.4, "range": 32}
+  ]
+}

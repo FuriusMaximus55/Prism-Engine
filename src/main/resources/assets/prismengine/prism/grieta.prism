@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "duration": 0.5,
+  "loop": false,
+  "anchor": {
+    "type": "world"
+  },
+  "layers": [
+    {
+      "type": "mark",
+      "material": "prismengine:crack",
+      "radius": [
+        0.8,
+        3
+      ],
+      "grow": 0.12,
+      "life": 8,
+      "fade": 2,
+      "randomRotation": 180,
+      "color": [
+        "#0A0806F5"
+      ]
+    },
+    {
+      "type": "sprites",
+      "space": "world",
+      "at": "feet",
+      "burst": 40,
+      "life": 0.9,
+      "ring": 0.4,
+      "radial": 4,
+      "drag": 4,
+      "velocity": [
+        0,
+        1.2,
+        0
+      ],
+      "velocityRandom": 1,
+      "acceleration": [
+        0,
+        -5,
+        0
+      ],
+      "size": [
+        0.18,
+        0.05
+      ],
+      "color": [
+        "#B8A890",
+        "#6A5E5000"
+      ]
+    },
+    {
+      "type": "shake",
+      "strength": 3,
+      "life": 0.35,
+      "range": 16
+    },
+    {
+      "type": "camera",
+      "fov": 4,
+      "roll": 1.5,
+      "life": 0.35,
+      "who": "near",
+      "range": 12
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:entity.generic.explode",
+      "volume": 0.6,
+      "pitch": 0.6,
+      "range": 24
+    }
+  ]
+}

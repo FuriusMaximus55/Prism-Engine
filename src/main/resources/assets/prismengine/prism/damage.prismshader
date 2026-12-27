@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "kind": "screen",
+  "nodes": {
+    "edges": {"type": "edges", "size": 0.75, "at": [0, 0]},
+    "beat": {"type": "pulse", "speed": 1.5, "low": 0.4, "high": 1.0, "at": [0, 135]},
+    "amount": {"type": "multiply", "a": "@edges", "b": "@beat", "at": [150, 0]},
+    "view": {"type": "view", "at": [150, 135]},
+    "red": {"type": "color", "value": "#B00008", "at": [150, 270]},
+    "mix": {"type": "mix", "a": "@view", "b": "@red", "amount": "@amount", "at": [300, 0]},
+    "result": {"type": "screen_output", "image": "@mix", "at": [450, 0]}
+  }
+}

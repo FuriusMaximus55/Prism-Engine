@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "on": "fall",
+  "min": 3,
+  "prism": "prismengine:grieta",
+  "target": "self",
+  "cooldown": 0.5,
+  "enabled": false
+}

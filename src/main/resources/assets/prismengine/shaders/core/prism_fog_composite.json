@@ -1,0 +1,49 @@
+{
+ "vertex": "prismengine:prism_fog_composite",
+ "fragment": "prismengine:prism_fog_composite",
+ "attributes": [
+  "Position"
+ ],
+ "samplers": [
+  {
+   "name": "FogSampler"
+  },
+  {
+   "name": "DepthSampler"
+  }
+ ],
+ "uniforms": [
+  {
+   "name": "InvViewProj",
+   "type": "matrix4x4",
+   "count": 16,
+   "values": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "FogSize",
+   "type": "float",
+   "count": 2,
+   "values": [
+    1.0,
+    1.0
+   ]
+  }
+ ]
+}

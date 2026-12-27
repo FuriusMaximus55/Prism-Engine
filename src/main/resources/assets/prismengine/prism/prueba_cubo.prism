@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "duration": 4,
+  "loop": true,
+  "anchor": {"type": "world"},
+  "layers": [
+    {"model": "prismengine:cube", "solid": true, "burst": 1, "life": 4, "position": [-1.3, 1.5, 0], "size": [0.8, 0.8], "tumble": [30, 60, 0], "color": ["#E07040FF", "#E07040FF"]},
+    {"model": "prismengine:cube", "burst": 1, "life": 4, "position": [1.3, 1.5, 0], "size": [0.8, 0.8], "tumble": [-30, -60, 20], "color": ["#60FFB0C0", "#60FFB0C0"], "glow": 1},
+    {"model": "prismengine:cube", "space": "world", "rate": 10, "life": 1.5, "position": [0, 0.5, 0], "spread": 1.5, "velocity": [0, 1.2, 0], "randomRotation": 180, "tumble": [90, 90, 0], "size": [0.2, 0], "color": ["#FFE080FF", "#FF602000"], "glow": 1.4}
+  ]
+}

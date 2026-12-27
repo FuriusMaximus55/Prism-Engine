@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "paint": {
+      "type": "code",
+      "code": "vec2 p = uv * 2.0 - 1.0;\nfloat dist = length(p);\nfloat ang = atan(p.y, p.x);\nfloat swirl = sin(ang * 3.0 + dist * 11.0 - Time * 19.0) * 0.5 + 0.5;\nfloat torn = pFbm(vec2(cos(ang + Time * 6.0 - dist * 4.0), sin(ang + Time * 6.0 - dist * 4.0)) * 2.0 + dist, 3.0, 0.5);\nfloat arms = pow(swirl, 3.0) * smoothstep(0.12, 0.55, dist) * (1.0 - smoothstep(0.7, 0.9, dist)) * (0.4 + torn);\nfloat shell = exp(-pow((dist - 0.84) / 0.06, 2.0)) * (0.5 + torn);\nfloat core = exp(-dist * dist * 14.0) * 0.55;\nfloat alpha = (arms * 0.85 + shell + core) * (1.0 - smoothstep(0.92, 1.0, dist));\nvec3 color = mix(vertexColor.rgb, vec3(1.0), clamp(core * 1.6 + shell * 0.35, 0.0, 1.0));\nreturn vec4(color, clamp(alpha, 0.0, 1.0) * vertexColor.a);",
+      "at": [
+        0,
+        0
+      ]
+    },
+    "result": {
+      "type": "material_output",
+      "color": "@paint",
+      "tint": "no",
+      "blend": "glow",
+      "at": [
+        165,
+        0
+      ]
+    }
+  }
+}

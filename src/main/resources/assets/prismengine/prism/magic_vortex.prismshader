@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "v": {"type": "vortex", "at": [0, 0]},
+    "result": {"type": "material_output", "color": "@v", "tint": "no", "brightness": 1.3, "at": [165, 0]}
+  }
+}

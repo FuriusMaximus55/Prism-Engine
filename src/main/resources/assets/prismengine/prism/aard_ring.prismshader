@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "paint": {
+      "type": "code",
+      "code": "vec2 p = uv * 2.0 - 1.0;\nfloat dist = length(p);\nfloat ang = atan(p.y, p.x);\nvec2 around = vec2(cos(ang), sin(ang));\nfloat torn = pFbm(around * 3.0 + vec2(0.0, Time * 1.6), 3.0, 0.55);\nfloat edge = exp(-pow((dist - 0.74 - (torn - 0.5) * 0.24) / 0.085, 2.0));\nfloat streaks = smoothstep(0.45, 0.85, pFbm(vec2(ang * 9.0, dist * 2.0 - Time * 5.0), 3.0, 0.5));\nfloat wake = smoothstep(0.2, 0.75, dist) * (1.0 - smoothstep(0.75, 0.82, dist)) * streaks;\nfloat membrane = pow(clamp(dist / 0.76, 0.0, 1.0), 3.0) * (1.0 - step(0.76, dist)) * (0.25 + 0.75 * torn);\nfloat alpha = (edge * (0.55 + 0.9 * torn) + wake * 0.55 + membrane * 0.3) * (1.0 - smoothstep(0.9, 1.0, dist));\nvec3 color = mix(vertexColor.rgb, vec3(1.0), edge * torn * 0.7);\nreturn vec4(color, clamp(alpha, 0.0, 1.0) * vertexColor.a);",
+      "at": [
+        0,
+        0
+      ]
+    },
+    "result": {
+      "type": "material_output",
+      "color": "@paint",
+      "tint": "no",
+      "blend": "glow",
+      "at": [
+        165,
+        0
+      ]
+    }
+  }
+}

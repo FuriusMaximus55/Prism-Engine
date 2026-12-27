@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "where": {"type": "unique", "at": [0, 0]},
+    "noise": {"type": "clouds", "coords": "@where", "scale": 3, "flow": -1.6, "at": [165, 0]},
+    "bend": {"type": "distort", "by": "@noise", "amount": 0.55, "at": [330, 0]},
+    "tongue": {"type": "circle", "coords": "@bend", "size": 0.9, "softness": 0.75, "at": [495, 0]},
+    "age": {"type": "age", "at": [330, 160]},
+    "gone": {"type": "dissolve", "image": "@tongue", "amount": "@age", "coords": "@where", "scale": 4, "edge": "#FFFFFF", "width": 0.12, "at": [660, 0]},
+    "result": {"type": "material_output", "color": "@gone", "shape": "@tongue", "brightness": 1.35, "at": [825, 0]}
+  }
+}

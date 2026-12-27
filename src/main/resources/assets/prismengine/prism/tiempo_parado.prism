@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "duration": 6,
+  "anchor": {
+    "type": "world",
+    "lock": true
+  },
+  "layers": [
+    {
+      "type": "sprites",
+      "at": "body",
+      "start": 0,
+      "stop": 0.9,
+      "space": "world",
+      "rate": 500,
+      "life": 2,
+      "spread": 0.3,
+      "velocityRandom": 7,
+      "drag": 0.6,
+      "acceleration": [
+        0,
+        -6,
+        0
+      ],
+      "size": [
+        0.14,
+        0.04
+      ],
+      "color": [
+        "#FFF2C0",
+        "#FF8A20",
+        "#D0280800"
+      ],
+      "glow": 1.4
+    },
+    {
+      "type": "time",
+      "at": "body",
+      "start": 0.8,
+      "life": 4,
+      "radius": [
+        9,
+        9
+      ],
+      "factor": 0
+    },
+    {
+      "type": "distort",
+      "mode": "wave",
+      "start": 0.8,
+      "at": "body",
+      "radius": [
+        0.5,
+        9
+      ],
+      "life": 0.6,
+      "strength": 1
+    },
+    {
+      "type": "screen",
+      "shader": "prismengine:pixel_retro",
+      "start": 0.8,
+      "life": 0.15,
+      "range": 32
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:block.beacon.deactivate",
+      "start": 0.8,
+      "volume": 2,
+      "pitch": 1.8,
+      "range": 32
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:block.beacon.activate",
+      "start": 4.8,
+      "volume": 2,
+      "pitch": 1.6,
+      "range": 32
+    }
+  ]
+}

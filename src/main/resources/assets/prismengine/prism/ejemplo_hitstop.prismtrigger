@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "on": "hit",
+  "item": "#minecraft:swords",
+  "prism": "prismengine:golpe_pesado",
+  "target": "self",
+  "cooldown": 0.3,
+  "enabled": false
+}

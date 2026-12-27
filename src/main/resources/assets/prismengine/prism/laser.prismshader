@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "move": {"type": "scroll", "x": -2.0, "y": 0, "at": [0, 0]},
+    "lines": {"type": "stripes", "coords": "@move", "count": 4, "softness": 0.5, "at": [150, 0]},
+    "core": {"type": "gradient", "towards": "center", "at": [150, 135]},
+    "sum": {"type": "multiply", "a": "@lines", "b": "@core", "at": [300, 0]},
+    "base": {"type": "add", "a": "@sum", "b": "@core", "at": [450, 0]},
+    "result": {"type": "material_output", "shape": "@base", "brightness": 1.5, "at": [600, 0]}
+  }
+}

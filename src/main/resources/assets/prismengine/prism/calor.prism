@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "duration": 3,
+  "loop": true,
+  "anchor": {"type": "world"},
+  "layers": [
+    {"type": "distort", "mode": "heat", "position": [0, 1.3, 0], "radius": [1.4, 1.4], "strength": 0.8},
+    {"space": "world", "rate": 45, "life": 0.9, "spread": 0.35, "velocity": [0, 1.6, 0], "size": [0.5, 0], "color": ["#FFE080", "#FF6010C0", "#80100000"], "glow": 1.2},
+    {"type": "light", "position": [0, 0.8, 0], "radius": [7, 7], "color": ["#FF9030"], "intensity": 1, "flicker": 9}
+  ]
+}

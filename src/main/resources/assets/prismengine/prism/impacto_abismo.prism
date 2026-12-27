@@ -1,0 +1,170 @@
+{
+  "format": 1,
+  "duration": 8,
+  "anchor": {
+    "type": "world"
+  },
+  "layers": [
+    {
+      "type": "flash",
+      "color": [
+        "#FFC080B0",
+        "#FFC08000"
+      ],
+      "life": 0.35,
+      "range": 32
+    },
+    {
+      "type": "shake",
+      "start": 0,
+      "strength": 3,
+      "life": 0.6,
+      "range": 32
+    },
+    {
+      "type": "distort",
+      "mode": "wave",
+      "radius": [
+        0.5,
+        12
+      ],
+      "life": 0.6,
+      "strength": 1.2
+    },
+    {
+      "type": "screen",
+      "shader": "prismengine:glitch",
+      "start": 0,
+      "life": 0.3,
+      "range": 32
+    },
+    {
+      "type": "sound",
+      "sound": "minecraft:entity.generic.explode",
+      "start": 0,
+      "volume": 2,
+      "pitch": 0.6,
+      "range": 32
+    },
+    {
+      "type": "sprites",
+      "bursts": [
+        [
+          0,
+          220
+        ]
+      ],
+      "space": "world",
+      "life": 1.1,
+      "radial": 1,
+      "velocityRandom": 11,
+      "drag": 3,
+      "size": [
+        0.45,
+        0.05
+      ],
+      "color": [
+        "#FFF2C0",
+        "#FF8A20",
+        "#60100000"
+      ],
+      "glow": 1.6,
+      "acceleration": [
+        0,
+        -4,
+        0
+      ]
+    },
+    {
+      "type": "sprites",
+      "at": "feet",
+      "bursts": [
+        [
+          0,
+          50
+        ]
+      ],
+      "space": "world",
+      "life": 1.4,
+      "spread": 1,
+      "radial": 4,
+      "velocity": [
+        0,
+        8,
+        0
+      ],
+      "velocityRandom": 3,
+      "size": [
+        0.16,
+        0.1
+      ],
+      "color": [
+        "#FFD080",
+        "#C0300000"
+      ],
+      "glow": 1.2,
+      "acceleration": [
+        0,
+        -18,
+        0
+      ]
+    },
+    {
+      "type": "mark",
+      "at": "feet",
+      "material": "prismengine:chasm",
+      "radius": [
+        1,
+        6
+      ],
+      "grow": 0.35,
+      "life": 8,
+      "fade": 1.6,
+      "color": [
+        "#FF6A14"
+      ],
+      "depth": 1.6,
+      "inside": "lava",
+      "randomRotation": 180
+    },
+    {
+      "type": "light",
+      "at": "feet",
+      "start": 0,
+      "stop": 6.5,
+      "color": [
+        "#FF7A20"
+      ],
+      "radius": [
+        9,
+        9
+      ]
+    },
+    {
+      "type": "sprites",
+      "at": "feet",
+      "start": 0.2,
+      "stop": 6,
+      "space": "world",
+      "rate": 50,
+      "life": 1.6,
+      "spread": 2.5,
+      "velocity": [
+        0,
+        1.8,
+        0
+      ],
+      "velocityRandom": 0.5,
+      "turbulence": 1.5,
+      "size": [
+        0.08,
+        0.02
+      ],
+      "color": [
+        "#FFE2A0",
+        "#FF5A0000"
+      ],
+      "glow": 1.4
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{"format":1,"duration":4,"loop":true,"anchor":{"type":"entity"},"layers":[
+  {"type":"sprites","space":"world","from":"body","rate":90,"life":0.7,"velocity":[0,0.8,0],"velocityRandom":0.25,
+   "acceleration":[0,1.4,0],"turbulence":3,"turbulenceScale":0.6,"size":[0.28,0],
+   "color":["#FFF2B0C0","#FF8A20A0","#D0200000"],"glow":1},
+  {"type":"sprites","space":"world","from":"body","rate":14,"life":1.6,"velocity":[0,0.9,0],"turbulence":4,
+   "size":[0.06,0],"color":["#FFD070","#FF401000"],"glow":1.6},
+  {"type":"light","color":["#FF8A30"],"radius":[5,5],"flicker":8,"at":"body"}
+]}

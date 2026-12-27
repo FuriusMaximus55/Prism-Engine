@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "kind": "material",
+  "nodes": {
+    "paint": {
+      "type": "code",
+      "code": "float seed = particleRandom * 37.0;\nvec2 p = uv * 2.0 - 1.0;\nfloat dist = length(p);\nfloat d0 = min(1.0, length(p));\nvec2 q = p + vec2(pClouds(p * 1.7 + seed), pClouds(p * 1.7 - seed + 9.0)) * 0.7 - 0.35;\nfloat n = pFbm(q * 2.6 + vec2(seed, -Time * 2.0), 4.0, 0.55);\nfloat wisps = smoothstep(0.32, 0.72, n) + 0.14 * (1.0 - d0);\nfloat alpha = wisps * (1.0 - smoothstep(0.35, 1.0, dist)) * (1.0 - particleAge * 0.6);\nreturn vec4(mix(vertexColor.rgb, vec3(1.0), smoothstep(0.75, 0.95, n) * 0.35), alpha * vertexColor.a);",
+      "at": [
+        0,
+        0
+      ]
+    },
+    "result": {
+      "type": "material_output",
+      "color": "@paint",
+      "tint": "no",
+      "blend": "glow",
+      "at": [
+        165,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "duration": 0.6,
+  "anchor": {"type": "world"},
+  "layers": [
+    {"model": "prismengine:rock", "solid": true, "space": "world", "burst": 7, "life": 1.6, "velocity": [0, 4, 0], "velocityRandom": 2.5, "acceleration": [0, -18, 0], "randomRotation": 180, "tumble": [220, 140, 0], "size": [0.2, 0.14], "color": ["#A89C90FF", "#A89C90FF", "#A89C9000"], "collide": "bounce", "bounce": 0.35},
+    {"space": "world", "burst": 24, "life": 0.5, "velocity": [0, 1.5, 0], "velocityRandom": 4, "drag": 4, "size": [0.18, 0], "color": ["#F0E0FF", "#9050FF00"], "glow": 1.8, "glowRadius": "tight"},
+    {"type": "mesh", "material": "prismengine:energy", "shape": "ring", "stop": 0.35, "radius": [0.2, 1.8], "width": [0.5, 0.05], "position": [0, 0.08, 0], "color": ["#D0A0FFCC", "#7030FF00"], "glow": 1},
+    {"type": "shake", "strength": 0.6, "life": 0.25, "range": 14},
+    {"type": "sound", "sound": "minecraft:item.trident.hit_ground", "volume": 0.6, "pitch": 0.8, "range": 24}
+  ]
+}

@@ -1,0 +1,7 @@
+{"format":1,"animation":"prismengine:igni_cast","cooldown":1.2,
+ "actions":[
+  {"at":0,"type":"prism","prism":"prismengine:igni_charge","hand":"off"},
+  {"at":0.15,"type":"prism","prism":"prismengine:igni_sign","hand":"off"},
+  {"at":0.45,"type":"prism","prism":"prismengine:igni","hand":"off"},
+  {"at":0.45,"type":"event","name":"igni_release"}
+ ]}

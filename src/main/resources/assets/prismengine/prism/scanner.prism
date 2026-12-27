@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "duration": 2.8,
+  "loop": false,
+  "anchor": {"type": "entity"},
+  "layers": [
+    {"type": "scan", "at": "feet", "start": 0.0, "life": 1.7, "radius": [0.5, 28], "width": [3, 7], "grid": 1.0, "color": ["#50FFE0", "#30E0FFE0", "#2070FF00"], "glow": 1.2},
+    {"type": "scan", "at": "feet", "start": 0.55, "life": 1.6, "radius": [0.5, 26], "width": [3, 7], "grid": 0.7, "color": ["#40E8FF", "#3098FFC0", "#3050FF00"], "glow": 1.0},
+    {"type": "scan", "at": "feet", "start": 1.1, "life": 1.5, "radius": [0.5, 24], "width": [3, 7], "grid": 0.5, "color": ["#80A0FF", "#7060FFA0", "#8030FF00"], "glow": 1.0},
+    {"space": "world", "at": "body", "bursts": [[0.0, 26], [0.55, 26], [1.1, 26]], "life": 0.35, "velocityRandom": 3, "drag": 6, "size": [0.55, 0.0], "color": ["#FFFFFF", "#40FFE0AA", "#2060FF00"], "glow": 2},
+    {"space": "world", "at": "feet", "rate": 45, "stop": 1.6, "life": 1.1, "ring": 1.1, "spread": 0.15, "velocity": [0, 1.8, 0], "size": [0.1, 0.0], "color": ["#C0FFF0", "#20C0FF00"], "glow": 1.5, "glowRadius": "tight"},
+    {"type": "mesh", "material": "prismengine:energy", "at": "feet", "shape": "ring", "start": 0.0, "stop": 0.5, "radius": [0.3, 7], "width": [0.9, 0.05], "tile": 10, "scroll": 1.5, "position": [0, 0.15, 0], "color": ["#D0FFF4DD", "#20D0FF88", "#1060FF00"], "glow": 1.2},
+    {"type": "mesh", "material": "prismengine:energy", "at": "feet", "shape": "ring", "start": 0.55, "stop": 1.05, "radius": [0.3, 7], "width": [0.9, 0.05], "tile": 10, "scroll": 1.5, "position": [0, 0.15, 0], "color": ["#D0FFF4DD", "#20D0FF88", "#1060FF00"], "glow": 1.2},
+    {"type": "mesh", "material": "prismengine:energy", "at": "feet", "shape": "ring", "start": 1.1, "stop": 1.6, "radius": [0.3, 7], "width": [0.9, 0.05], "tile": 10, "scroll": 1.5, "position": [0, 0.15, 0], "color": ["#D0FFF4DD", "#20D0FF88", "#1060FF00"], "glow": 1.2},
+    {"space": "world", "at": "feet", "start": 0.0, "stop": 0.05, "burst": 90, "life": 0.7, "ring": 0.4, "radial": 17, "drag": 2.2, "position": [0, 0.25, 0], "velocity": [0, 0.6, 0], "velocityRandom": 0.8, "size": [0.22, 0.0], "color": ["#E0FFF8", "#30E8D0", "#1060FF00"], "glow": 1.6, "glowRadius": "tight"},
+    {"space": "world", "at": "feet", "start": 0.55, "stop": 0.6000000000000001, "burst": 90, "life": 0.7, "ring": 0.4, "radial": 17, "drag": 2.2, "position": [0, 0.25, 0], "velocity": [0, 0.6, 0], "velocityRandom": 0.8, "size": [0.22, 0.0], "color": ["#E0FFF8", "#30E8D0", "#1060FF00"], "glow": 1.6, "glowRadius": "tight"},
+    {"space": "world", "at": "feet", "start": 1.1, "stop": 1.1500000000000001, "burst": 90, "life": 0.7, "ring": 0.4, "radial": 17, "drag": 2.2, "position": [0, 0.25, 0], "velocity": [0, 0.6, 0], "velocityRandom": 0.8, "size": [0.22, 0.0], "color": ["#E0FFF8", "#30E8D0", "#1060FF00"], "glow": 1.6, "glowRadius": "tight"},
+    {"type": "sound", "sound": "minecraft:block.beacon.power_select", "clips": [[0, 0.1], [0.55, 0.65], [1.1, 1.2]], "volume": 0.8, "pitch": 1.4, "range": 32},
+    {"type": "light", "at": "body", "stop": 1.7, "radius": [3, 12], "color": ["#60FFE0", "#3080FF80", "#20408000"], "intensity": 0.8}
+  ]
+}

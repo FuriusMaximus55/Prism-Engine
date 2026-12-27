@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "duration": 4,
+  "loop": true,
+  "anchor": {"type": "entity"},
+  "layers": [
+    {"model": "prismengine:sword", "at": "body", "burst": 6, "life": 4, "ring": 1.5, "orbit": 70, "size": [1.3, 1.3], "rotation": [180, 0, 0], "tumble": [0, 120, 0], "color": ["#BFF0FFE0", "#70C8FFC0"], "glow": 0.8},
+    {"model": "prismengine:crystal", "at": "body", "rate": 5, "life": 1.6, "spread": 0.9, "velocity": [0, 0.5, 0], "size": [0.22, 0.05], "tumble": [0, 180, 40], "randomRotation": 40, "color": ["#D0F6FFC0", "#50A0FF00"], "glow": 1},
+    {"material": "prismengine:runes", "model": "prismengine:rune", "at": "feet", "burst": 1, "life": 4, "position": [0, 0.04, 0], "size": [3.6, 3.6], "frames": [4, 4], "tumble": [0, 25, 0], "color": ["#80D8FFFF", "#80D8FFFF"], "glow": 1},
+    {"material": "prismengine:runes", "space": "world", "at": "body", "rate": 7, "life": 1.3, "spread": 1.2, "velocity": [0, 0.7, 0], "size": [0.28, 0.2], "frames": [4, 4], "randomFrame": true, "color": ["#E0FAFF", "#60C0FFC0", "#3060FF00"], "glow": 1.4, "glowRadius": "tight"},
+    {"type": "light", "at": "body", "radius": [5, 5], "color": ["#70C0FF"], "intensity": 0.8}
+  ]
+}
