@@ -2,7 +2,7 @@
 
 Everything here is included. Copy a command and paste it in the chat. Looping effects are removed with `/prism remove all`.
 
-## ✨ Magic and energy
+## Magic and energy
 
 **A burst of light around you**
 
@@ -47,7 +47,7 @@ Everything here is included. Copy a command and paste it in the chat. Looping ef
 ```
 
 
-## 🔥 Fire and combat
+## Fire and combat
 
 **A flame burst from the hand**
 
@@ -104,7 +104,7 @@ Everything here is included. Copy a command and paste it in the chat. Looping ef
 ```
 
 
-## 🐉 Set pieces
+## Set pieces
 
 **A dome with its own sky**
 
@@ -155,7 +155,7 @@ Everything here is included. Copy a command and paste it in the chat. Looping ef
 ```
 
 
-## ❄️ Break and bend
+## Break and bend
 
 **An ice zombie that shatters**
 
@@ -188,7 +188,7 @@ Everything here is included. Copy a command and paste it in the chat. Looping ef
 ```
 
 
-## 🕳️ Ground and air
+## Ground and air
 
 **A crack with lava deep inside**
 

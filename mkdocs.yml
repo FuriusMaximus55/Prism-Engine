@@ -10,17 +10,19 @@ theme:
   logo: assets/logo.svg
   favicon: assets/logo.svg
   font:
-    text: Inter
-    code: JetBrains Mono
+    text: IBM Plex Sans
+    code: IBM Plex Mono
   palette:
-    - scheme: slate
-      primary: custom
-      accent: custom
-      toggle: {icon: material/weather-sunny, name: Light mode}
-    - scheme: default
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
       primary: custom
       accent: custom
       toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-sunny, name: Light mode}
   features:
     - navigation.tabs
     - navigation.tabs.sticky
@@ -38,20 +40,34 @@ nav:
       - Install it: start/install.md
       - Your first effect: start/first-effect.md
       - How it works: start/concepts.md
-  - Make things:
+  - Guides:
       - Effect Maker: maker.md
       - Recipes: guides/recipes.md
       - The in-game editor: guides/editor.md
       - Shaders: guides/shaders.md
       - Make a spell: guides/spell.md
       - Play with friends: guides/multiplayer.md
-  - Gallery: gallery.md
+      - Gallery: gallery.md
+  - Effect reference:
+      - File structure: effects/file.md
+      - Common layer fields: effects/common.md
+      - Particles: effects/particles.md
+      - Trails, beams and shapes: effects/ribbons.md
+      - Blade and afterimages: effects/weapons.md
+      - Light, sound and camera: effects/feedback.md
+      - Distortion, fog, wind and time: effects/world.md
+      - Ground marks and holes: effects/marks.md
+      - Set pieces: effects/setpieces.md
+  - Systems:
+      - Abilities: systems/abilities.md
+      - Animations: systems/animations.md
+      - Triggers: systems/triggers.md
+      - Shader files: shaders/file.md
+      - All shader blocks: shaders/nodes.md
   - Reference:
       - Commands: reference/commands.md
-      - Effect files (.prism): reference/prism-format.md
-      - Animations, abilities, triggers: reference/other-formats.md
-      - Effect features: reference/features.md
-      - Set pieces: reference/set-pieces.md
+      - Settings: reference/config.md
+      - Effect editor fields: editors/inspector.md
       - Java API: reference/java-api.md
       - Troubleshooting: reference/troubleshooting.md
 markdown_extensions:

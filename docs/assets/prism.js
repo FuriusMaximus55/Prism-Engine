@@ -1,4 +1,4 @@
-/* Hero animation and the Effect Maker. Plain canvas, no dependencies. */
+/* Live previews of the home page and the Effect Maker. Plain canvas, no dependencies. */
 (function () {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -13,7 +13,7 @@
   /* Runs frame(dt, ctx, width, height) while the canvas is on the page */
   function animate(canvas, frame) {
     const g = canvas.getContext("2d");
-    let last = performance.now();
+    let last = performance.now(), frames = 0;
     function loop(now) {
       if (!canvas.isConnected) return;
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -23,50 +23,10 @@
       g.setTransform(d, 0, 0, d, 0, 0);
       g.clearRect(0, 0, w, h);
       frame(dt, g, w, h);
-      requestAnimationFrame(loop);
+      if (still) while (++frames < 40) { g.clearRect(0, 0, w, h); frame(0.04, g, w, h); }
+      if (!still) requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
-  }
-
-  function hero(canvas) {
-    const colors = ["255,93,143", "255,179,71", "255,230,109", "74,222,128", "76,201,240", "139,92,246"];
-    const bits = [];
-    let t = 0;
-    animate(canvas, (dt, g, w, h) => {
-      t += dt;
-      const wide = w > 620, cx = w * (wide ? 0.72 : 0.5), cy = h * (wide ? 0.52 : 0.8), s = Math.min(w, h) * (wide ? 0.24 : 0.2);
-      g.globalCompositeOperation = "lighter";
-      glow(g, cx, cy, s * 2.6, "90,60,200", 0.28);
-      g.lineWidth = 3;
-      g.strokeStyle = "rgba(255,255,255,.85)";
-      const from = wide ? w * 0.48 : 0, beam = g.createLinearGradient(from, 0, cx - s * 0.45, 0);
-      beam.addColorStop(0, "rgba(255,255,255,0)"); beam.addColorStop(1, "rgba(255,255,255,.9)");
-      g.strokeStyle = beam;
-      g.beginPath(); g.moveTo(from, cy + s * 0.3); g.lineTo(cx - s * 0.45, cy + s * 0.05); g.stroke();
-      colors.forEach((c, i) => {
-        g.strokeStyle = `rgba(${c},${0.45 + 0.2 * Math.sin(t * 2 + i)})`;
-        g.beginPath(); g.moveTo(cx + s * 0.4, cy);
-        g.lineTo(w, cy + (i - 3.4) * h * 0.075); g.stroke();
-        if (bits.length < 420 && Math.random() < dt * 26) {
-          const k = Math.random();
-          bits.push({ x: cx + s * 0.4 + (w - cx) * k * 0.8, y: cy + (i - 3.4) * h * 0.075 * k * 0.8,
-                      vx: 20 + Math.random() * 40, vy: (Math.random() - 0.5) * 30, age: 0, life: 1 + Math.random() * 1.5, c });
-        }
-      });
-      g.lineWidth = 2.5;
-      g.strokeStyle = "#fff";
-      g.shadowColor = "#a78bfa"; g.shadowBlur = 24;
-      g.beginPath(); g.moveTo(cx, cy - s); g.lineTo(cx + s * 0.95, cy + s * 0.65); g.lineTo(cx - s * 0.95, cy + s * 0.65);
-      g.closePath(); g.stroke();
-      g.shadowBlur = 0;
-      for (let i = bits.length - 1; i >= 0; i--) {
-        const p = bits[i];
-        p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt;
-        if (p.age > p.life) { bits.splice(i, 1); continue; }
-        glow(g, p.x, p.y, 7, p.c, 1 - p.age / p.life);
-      }
-      g.globalCompositeOperation = "source-over";
-    });
   }
 
   /* ---------- Effect Maker ---------- */
@@ -114,64 +74,9 @@
                             anchor: { type: "world" }, layers: [layer] }, null, 2);
   }
 
-  function maker(root) {
-    const v = Object.assign({}, BASE, PRESETS.Campfire);
-    const make = (tag, props, parent) => { const e = Object.assign(document.createElement(tag), props); if (parent) parent.appendChild(e); return e; };
-    const presets = make("div", { className: "row" }, root);
-    const grid = make("div", { className: "maker" }, root);
-    const canvas = make("canvas", {}, grid);
-    const panel = make("div", { className: "panel" }, grid);
-    const inputs = {};
-    SLIDERS.forEach(([key, label, min, max, step, help]) => {
-      const row = make("label", { title: help }, panel);
-      make("span", { textContent: label }, row);
-      const input = make("input", { type: "range", min, max, step }, row);
-      const out = make("span", {}, row);
-      inputs[key] = [input, out];
-      input.addEventListener("input", () => { v[key] = +input.value; refresh(); });
-    });
-    const colors = make("div", { className: "row" }, panel);
-    make("span", { textContent: "Colors: start → middle → end " }, colors);
-    ["c1", "c2", "c3"].forEach(key => {
-      const input = make("input", { type: "color" }, colors);
-      inputs[key] = [input];
-      input.addEventListener("input", () => { v[key] = input.value; refresh(); });
-    });
-    const out = make("div", { className: "maker-out" }, root);
-    const bar = make("div", { className: "row" }, out);
-    make("span", { textContent: "File name:" }, bar);
-    const name = make("input", { type: "text", value: "my_effect" }, bar);
-    const download = make("button", { textContent: "⬇ Download .prism", type: "button" }, bar);
-    const copy = make("button", { textContent: "Copy text", type: "button" }, bar);
-    const command = make("p", {}, out);
-    const code = make("pre", {}, out);
-    const clean = () => name.value.toLowerCase().replace(/[^a-z0-9_]/g, "_") || "my_effect";
+  /* Draws the particles described by v until the canvas leaves the page. Returns a function that starts over */
+  function preview(canvas, v) {
     let parts = [], owed = 0, clock = 0, burstDue = true;
-
-    function refresh() {
-      SLIDERS.forEach(([key]) => { inputs[key][0].value = v[key]; inputs[key][1].textContent = v[key]; });
-      ["c1", "c2", "c3"].forEach(k => inputs[k][0].value = v[k]);
-      code.textContent = json(v);
-      command.innerHTML = `Save it as <code>prisms/myeffects/${clean()}.prism</code>, then type <code>/prism play myeffects:${clean()}</code>`;
-    }
-    name.addEventListener("input", refresh);
-    Object.keys(PRESETS).forEach((label, i) => {
-      const b = make("button", { textContent: label, type: "button", className: i ? "" : "on" }, presets);
-      b.addEventListener("click", () => {
-        Object.assign(v, BASE, PRESETS[label]);
-        presets.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-        parts = []; clock = 0; burstDue = true; refresh();
-      });
-    });
-    download.addEventListener("click", () => {
-      const a = make("a", { href: URL.createObjectURL(new Blob([json(v)], { type: "application/json" })), download: clean() + ".prism" });
-      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    });
-    copy.addEventListener("click", () => navigator.clipboard.writeText(json(v)).then(
-      () => { copy.textContent = "Copied ✓"; setTimeout(() => copy.textContent = "Copy text", 1500); },
-      () => { copy.textContent = "Select the text below"; }));
-    refresh();
-
     const rnd = () => Math.random() * 2 - 1;
     function spawn() {
       const a = Math.random() * Math.PI * 2;
@@ -180,6 +85,7 @@
         vx: Math.cos(a) * v.radial + rnd() * v.random, vy: v.up + rnd() * v.random, vz: Math.sin(a) * v.radial + rnd() * v.random });
     }
     animate(canvas, (dt, g, w, h) => {
+      if (w < 1) return;
       clock += dt;
       if (v.burst && (burstDue || clock > v.life + 0.6)) { for (let i = 0; i < v.burst; i++) spawn(); clock = 0; burstDue = false; }
       owed += v.rate * dt;
@@ -187,8 +93,14 @@
       owed %= 1;
       const unit = h / 7, cx = w / 2, cy = h * 0.7;
       const tone = [rgb(v.c1), rgb(v.c2), rgb(v.c3)];
-      g.strokeStyle = "rgba(139,92,246,.18)";
-      for (let r = 1; r <= 3; r++) { g.beginPath(); g.ellipse(cx, cy, r * unit, r * unit * 0.3, 0, 0, 7); g.stroke(); }
+      g.strokeStyle = "rgba(255,255,255,.09)";
+      g.lineWidth = 1;
+      for (let i = -4; i <= 4; i++) {
+        g.beginPath(); g.moveTo(cx + i * unit - unit, cy - unit * 0.9); g.lineTo(cx + i * unit + unit, cy + unit * 0.9); g.stroke();
+      }
+      for (let i = -3; i <= 3; i++) {
+        g.beginPath(); g.moveTo(cx - 5 * unit + i * unit * 0.33, cy + i * unit * 0.3); g.lineTo(cx + 5 * unit + i * unit * 0.33, cy + i * unit * 0.3); g.stroke();
+      }
       g.globalCompositeOperation = "lighter";
       const keep = Math.exp(-v.drag * dt);
       for (let i = parts.length - 1; i >= 0; i--) {
@@ -218,10 +130,92 @@
       }
       g.globalCompositeOperation = "source-over";
     });
+    return () => { parts = []; clock = 0; burstDue = true; };
+  }
+
+  /* Home page: a file on one side and what it draws on the other */
+  function showcase(root) {
+    const v = {}, names = ["Fountain", "Campfire", "Magic ring", "Explosion"];
+    const code = root.querySelector("pre"), tabs = root.querySelector(".showcase-tabs");
+    const restart = preview(root.querySelector("canvas"), v);
+    function show(name, button) {
+      Object.assign(v, BASE, PRESETS[name]);
+      code.textContent = json(v).replace(/\[\s+([^\[\]{}]*?)\s+\]/g, (m, inner) => "[" + inner.replace(/,\s+/g, ", ") + "]");
+      tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === button));
+      restart();
+    }
+    names.forEach((name, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = name;
+      b.addEventListener("click", () => show(name, b));
+      tabs.appendChild(b);
+      if (!i) show(name, b);
+    });
+  }
+
+  function maker(root) {
+    let restart = () => {};
+    const v = Object.assign({}, BASE, PRESETS.Campfire);
+    const make = (tag, props, parent) => { const e = Object.assign(document.createElement(tag), props); if (parent) parent.appendChild(e); return e; };
+    const presets = make("div", { className: "row" }, root);
+    const grid = make("div", { className: "maker" }, root);
+    const canvas = make("canvas", {}, grid);
+    const panel = make("div", { className: "panel" }, grid);
+    const inputs = {};
+    SLIDERS.forEach(([key, label, min, max, step, help]) => {
+      const row = make("label", { title: help }, panel);
+      make("span", { textContent: label }, row);
+      const input = make("input", { type: "range", min, max, step }, row);
+      const out = make("span", {}, row);
+      inputs[key] = [input, out];
+      input.addEventListener("input", () => { v[key] = +input.value; refresh(); });
+    });
+    const colors = make("div", { className: "row" }, panel);
+    make("span", { textContent: "Colors: start, middle, end " }, colors);
+    ["c1", "c2", "c3"].forEach(key => {
+      const input = make("input", { type: "color" }, colors);
+      inputs[key] = [input];
+      input.addEventListener("input", () => { v[key] = input.value; refresh(); });
+    });
+    const out = make("div", { className: "maker-out" }, root);
+    const bar = make("div", { className: "row" }, out);
+    make("span", { textContent: "File name:" }, bar);
+    const name = make("input", { type: "text", value: "my_effect" }, bar);
+    const download = make("button", { textContent: "Download .prism", type: "button" }, bar);
+    const copy = make("button", { textContent: "Copy text", type: "button" }, bar);
+    const command = make("p", {}, out);
+    const code = make("pre", {}, out);
+    const clean = () => name.value.toLowerCase().replace(/[^a-z0-9_]/g, "_") || "my_effect";
+
+    function refresh() {
+      SLIDERS.forEach(([key]) => { inputs[key][0].value = v[key]; inputs[key][1].textContent = v[key]; });
+      ["c1", "c2", "c3"].forEach(k => inputs[k][0].value = v[k]);
+      code.textContent = json(v);
+      command.innerHTML = `Save it as <code>prisms/myeffects/${clean()}.prism</code>, then type <code>/prism play myeffects:${clean()}</code>`;
+    }
+    name.addEventListener("input", refresh);
+    Object.keys(PRESETS).forEach((label, i) => {
+      const b = make("button", { textContent: label, type: "button", className: i ? "" : "on" }, presets);
+      b.addEventListener("click", () => {
+        Object.assign(v, BASE, PRESETS[label]);
+        presets.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+        restart(); refresh();
+      });
+    });
+    download.addEventListener("click", () => {
+      const a = make("a", { href: URL.createObjectURL(new Blob([json(v)], { type: "application/json" })), download: clean() + ".prism" });
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+    copy.addEventListener("click", () => navigator.clipboard.writeText(json(v)).then(
+      () => { copy.textContent = "Copied"; setTimeout(() => copy.textContent = "Copy text", 1500); },
+      () => { copy.textContent = "Select the text below"; }));
+    refresh();
+
+    restart = preview(canvas, v);
   }
 
   function start() {
-    document.querySelectorAll("canvas.prism-hero:not([data-on])").forEach(c => { c.dataset.on = 1; if (!still) hero(c); });
+    document.querySelectorAll(".showcase:not([data-on])").forEach(e => { e.dataset.on = 1; showcase(e); });
     document.querySelectorAll("#prism-maker:not([data-on])").forEach(e => { e.dataset.on = 1; maker(e); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

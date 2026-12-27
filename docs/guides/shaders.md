@@ -4,12 +4,9 @@ A shader decides how something is painted. Here you build it by joining blocks, 
 
 Open it with `/prism shaders`.
 
-<div class="flow">
-<div><b>Source</b><small>clouds, circle, image</small></div>
-<div><b>Modify</b><small>distort, swirl, scroll</small></div>
-<div><b>Color</b><small>colorize, brightness</small></div>
-<div><b>Result</b><small>what you see</small></div>
-</div>
+| Source | Modify | Color | Result |
+|---|---|---|---|
+| clouds, circle, image | distort, swirl, scroll | colorize, brightness | what you see |
 
 ## Two kinds
 

@@ -22,11 +22,9 @@ Press **Disabled** so it becomes enabled, then **Save**.
 
 ## What happens inside
 
-<div class="flow">
-<div><b>Trigger</b><small>"when I use a blaze rod"</small></div>
-<div><b>Ability</b><small>animation and timing</small></div>
-<div><b>Prism</b><small>what you see</small></div>
-</div>
+| Trigger | Ability | Prism |
+|---|---|---|
+| when I use a blaze rod | animation and timing | what you see |
 
 The trigger is one small file:
 
