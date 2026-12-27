@@ -1,0 +1,71 @@
+site_name: Prism Engine
+site_description: Visual effects for Minecraft that look like magic. NeoForge 1.21.1.
+site_url: https://furiusmaximus55.github.io/Prism-Engine/
+repo_url: https://github.com/FuriusMaximus55/Prism-Engine
+repo_name: Prism-Engine
+edit_uri: edit/master/docs/
+copyright: Copyright © 2026 Furiusmax. All Rights Reserved.
+theme:
+  name: material
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-sunny, name: Light mode}
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-night, name: Dark mode}
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+nav:
+  - Home: index.md
+  - Start here:
+      - Install it: start/install.md
+      - Your first effect: start/first-effect.md
+      - How it works: start/concepts.md
+  - Make things:
+      - Effect Maker: maker.md
+      - Recipes: guides/recipes.md
+      - The in-game editor: guides/editor.md
+      - Shaders: guides/shaders.md
+      - Make a spell: guides/spell.md
+      - Play with friends: guides/multiplayer.md
+  - Gallery: gallery.md
+  - Reference:
+      - Commands: reference/commands.md
+      - Effect files (.prism): reference/prism-format.md
+      - Animations, abilities, triggers: reference/other-formats.md
+      - Effect features: reference/features.md
+      - Set pieces: reference/set-pieces.md
+      - Java API: reference/java-api.md
+      - Troubleshooting: reference/troubleshooting.md
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.keys
+  - pymdownx.superfences
+  - pymdownx.tabbed: {alternate_style: true}
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+extra_css: [assets/prism.css]
+extra_javascript: [assets/prism.js]

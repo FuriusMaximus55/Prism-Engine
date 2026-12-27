@@ -716,3 +716,12 @@ shader during its time on the timeline. Set pieces can start other effects with 
 ```
 
 The `shatter` and `time` layers and the sprite field `shape` are described in FORMAT.md.
+
+## License
+
+All Rights Reserved. Copyright (c) 2026 Furiusmax. See [LICENSE](LICENSE).
+Third party components, such as playerAnimator, keep their own licenses.
+
+## Documentation
+
+Full guides: https://furiusmaximus55.github.io/Prism-Engine/
