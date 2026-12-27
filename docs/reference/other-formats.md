@@ -68,9 +68,6 @@ the right moment, listen on NeoForge.EVENT_BUS:
 PrismAbilityEvent.Cast can be cancelled (no energy, silenced...). The `.prismability` and `.prismanim`
 formats are described in [Animations, Abilities, Triggers](other-formats.md). They go in `assets/<modid>/prism/` or in `prisms/<modid>/`.
 
-To ship Prism inside your mod (jar in jar), add it with `jarJar(implementation(...))` in its build.gradle;
-playerAnimator travels inside.
-
 ## Ability editor
 
 **Abilities** button of the effect editor. An ability (`.prismability`) is an animation plus a list of things that happen at certain moments.
