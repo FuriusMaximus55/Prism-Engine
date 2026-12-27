@@ -4,9 +4,10 @@ The 78 blocks of the shader editor, taken from the engine. The name in code is w
 
 ## Effects
 
-### Flames { #flames }
+<details class="block" id="flames" markdown>
+<summary><b>Flames</b> <code>flames</code> <span>Complete fire in one block, wire it into the result color</span></summary>
 
-`flames`. Complete fire in one block, wire it into the result color. Material and screen shaders.
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -22,9 +23,12 @@ The 78 blocks of the shader editor, taken from the engine. The name in code is w
 
 </div>
 
-### Electricity { #electricity }
+</details>
 
-`electricity`. Crackling lightning from top to bottom. Material and screen shaders.
+<details class="block" id="electricity" markdown>
+<summary><b>Electricity</b> <code>electricity</code> <span>Crackling lightning from top to bottom</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -39,9 +43,12 @@ The 78 blocks of the shader editor, taken from the engine. The name in code is w
 
 </div>
 
-### Vortex { #vortex }
+</details>
 
-`vortex`. A spinning magic portal. Material and screen shaders.
+<details class="block" id="vortex" markdown>
+<summary><b>Vortex</b> <code>vortex</code> <span>A spinning magic portal</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -55,9 +62,12 @@ The 78 blocks of the shader editor, taken from the engine. The name in code is w
 
 </div>
 
-### Hex shield { #shield }
+</details>
 
-`shield`. Honeycomb force field. Material and screen shaders.
+<details class="block" id="shield" markdown>
+<summary><b>Hex shield</b> <code>shield</code> <span>Honeycomb force field</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -70,9 +80,12 @@ The 78 blocks of the shader editor, taken from the engine. The name in code is w
 
 </div>
 
-### Light rays { #rays }
+</details>
 
-`rays`. Beams bursting from the center. Material and screen shaders.
+<details class="block" id="rays" markdown>
+<summary><b>Light rays</b> <code>rays</code> <span>Beams bursting from the center</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -85,9 +98,12 @@ The 78 blocks of the shader editor, taken from the engine. The name in code is w
 
 </div>
 
-### Dissolve { #dissolve }
+</details>
 
-`dissolve`. Eats a picture away with a burning edge, wire age into amount. Material and screen shaders.
+<details class="block" id="dissolve" markdown>
+<summary><b>Dissolve</b> <code>dissolve</code> <span>Eats a picture away with a burning edge, wire age into amount</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -102,9 +118,12 @@ The 78 blocks of the shader editor, taken from the engine. The name in code is w
 
 </div>
 
-### Wobble { #wobble }
+</details>
 
-`wobble`. Wire into 'move points' of the result: the shape trembles. Material shaders only.
+<details class="block" id="wobble" markdown>
+<summary><b>Wobble</b> <code>wobble</code> <span>Wire into &#x27;move points&#x27; of the result: the shape trembles</span></summary>
+
+Material shaders only.
 
 <div class="fields" markdown>
 
@@ -116,9 +135,12 @@ The 78 blocks of the shader editor, taken from the engine. The name in code is w
 
 </div>
 
-### Shape wave { #ripple }
+</details>
 
-`ripple`. Wire into 'push points out' of the result: a ripple along the shape. Material shaders only.
+<details class="block" id="ripple" markdown>
+<summary><b>Shape wave</b> <code>ripple</code> <span>Wire into &#x27;push points out&#x27; of the result: a ripple along the shape</span></summary>
+
+Material shaders only.
 
 <div class="fields" markdown>
 
@@ -130,23 +152,32 @@ The 78 blocks of the shader editor, taken from the engine. The name in code is w
 
 </div>
 
+</details>
+
 ## Basics
 
-### Particle age { #age }
+<details class="block" id="age" markdown>
+<summary><b>Particle age</b> <code>age</code> <span>0 when a sprite is born, 1 when it dies</span></summary>
 
-`age`. 0 when a sprite is born, 1 when it dies. Material shaders only.
-
-No inputs.
-
-### Particle random { #random }
-
-`random`. A different number for every sprite. Material shaders only.
+Material shaders only.
 
 No inputs.
 
-### Unique position { #unique }
+</details>
 
-`unique`. Wire into noise so no two sprites look the same. Material shaders only.
+<details class="block" id="random" markdown>
+<summary><b>Particle random</b> <code>random</code> <span>A different number for every sprite</span></summary>
+
+Material shaders only.
+
+No inputs.
+
+</details>
+
+<details class="block" id="unique" markdown>
+<summary><b>Unique position</b> <code>unique</code> <span>Wire into noise so no two sprites look the same</span></summary>
+
+Material shaders only.
 
 <div class="fields" markdown>
 
@@ -156,9 +187,12 @@ No inputs.
 
 </div>
 
-### Random number { #random_range }
+</details>
 
-`random_range`. A random number between min and max. Per cell: wire World position into 'where' to get one per block. Material and screen shaders.
+<details class="block" id="random_range" markdown>
+<summary><b>Random number</b> <code>random_range</code> <span>A random number between min and max. Per cell: wire World position into &#x27;where&#x27; to get one per block</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -173,9 +207,12 @@ No inputs.
 
 </div>
 
-### Parameter { #parameter }
+</details>
 
-`parameter`. A number your mod code can change: ShaderParams.set(name, value). Material and screen shaders.
+<details class="block" id="parameter" markdown>
+<summary><b>Parameter</b> <code>parameter</code> <span>A number your mod code can change: ShaderParams.set(name, value)</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -186,9 +223,12 @@ No inputs.
 
 </div>
 
-### Color parameter { #color_parameter }
+</details>
 
-`color_parameter`. A color your mod code can change. Material and screen shaders.
+<details class="block" id="color_parameter" markdown>
+<summary><b>Color parameter</b> <code>color_parameter</code> <span>A color your mod code can change</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -199,9 +239,12 @@ No inputs.
 
 </div>
 
-### Color { #color }
+</details>
 
-`color`. A solid color. Material and screen shaders.
+<details class="block" id="color" markdown>
+<summary><b>Color</b> <code>color</code> <span>A solid color</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -211,9 +254,12 @@ No inputs.
 
 </div>
 
-### Number { #number }
+</details>
 
-`number`. A single value you can wire into several inputs. Material and screen shaders.
+<details class="block" id="number" markdown>
+<summary><b>Number</b> <code>number</code> <span>A single value you can wire into several inputs</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -223,15 +269,21 @@ No inputs.
 
 </div>
 
-### Position { #position }
+</details>
 
-`position`. Where the pixel is: red grows to the right, green downwards. Material and screen shaders.
+<details class="block" id="position" markdown>
+<summary><b>Position</b> <code>position</code> <span>Where the pixel is: red grows to the right, green downwards</span></summary>
+
+Material and screen shaders.
 
 No inputs.
 
-### Time { #time }
+</details>
 
-`time`. Seconds passing, wire it into anything that should move. Material and screen shaders.
+<details class="block" id="time" markdown>
+<summary><b>Time</b> <code>time</code> <span>Seconds passing, wire it into anything that should move</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -241,9 +293,12 @@ No inputs.
 
 </div>
 
-### Image { #image }
+</details>
 
-`image`. A picture from textures/prism. Material and screen shaders.
+<details class="block" id="image" markdown>
+<summary><b>Image</b> <code>image</code> <span>A picture from textures/prism</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -254,17 +309,23 @@ No inputs.
 
 </div>
 
-### Particle color { #particle }
+</details>
 
-`particle`. The color set on the layer that uses this material. Material shaders only.
+<details class="block" id="particle" markdown>
+<summary><b>Particle color</b> <code>particle</code> <span>The color set on the layer that uses this material</span></summary>
+
+Material shaders only.
 
 No inputs.
 
+</details>
+
 ## Shapes
 
-### Soft circle { #circle }
+<details class="block" id="circle" markdown>
+<summary><b>Soft circle</b> <code>circle</code> <span>A round glow, the base of most particles</span></summary>
 
-`circle`. A round glow, the base of most particles. Material and screen shaders.
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -280,9 +341,12 @@ No inputs.
 
 </div>
 
-### Ring { #ring }
+</details>
 
-`ring`. A hollow circle, good for shockwaves and portals. Material and screen shaders.
+<details class="block" id="ring" markdown>
+<summary><b>Ring</b> <code>ring</code> <span>A hollow circle, good for shockwaves and portals</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -297,9 +361,12 @@ No inputs.
 
 </div>
 
-### Fade { #gradient }
+</details>
 
-`gradient`. Goes from dark to light in one direction. Material and screen shaders.
+<details class="block" id="gradient" markdown>
+<summary><b>Fade</b> <code>gradient</code> <span>Goes from dark to light in one direction</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -310,9 +377,12 @@ No inputs.
 
 </div>
 
-### Stripes { #stripes }
+</details>
 
-`stripes`. Repeating bars. Material and screen shaders.
+<details class="block" id="stripes" markdown>
+<summary><b>Stripes</b> <code>stripes</code> <span>Repeating bars</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -324,9 +394,12 @@ No inputs.
 
 </div>
 
-### Star { #star }
+</details>
 
-`star`. A pointed sparkle. Material and screen shaders.
+<details class="block" id="star" markdown>
+<summary><b>Star</b> <code>star</code> <span>A pointed sparkle</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -339,9 +412,12 @@ No inputs.
 
 </div>
 
-### Borders { #edges }
+</details>
 
-`edges`. Bright around the border, for damage or frost on screen. Material and screen shaders.
+<details class="block" id="edges" markdown>
+<summary><b>Borders</b> <code>edges</code> <span>Bright around the border, for damage or frost on screen</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -352,11 +428,14 @@ No inputs.
 
 </div>
 
+</details>
+
 ## Noise
 
-### Clouds { #clouds }
+<details class="block" id="clouds" markdown>
+<summary><b>Clouds</b> <code>clouds</code> <span>Soft random blobs: smoke, fire, water</span></summary>
 
-`clouds`. Soft random blobs: smoke, fire, water. Material and screen shaders.
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -371,9 +450,12 @@ No inputs.
 
 </div>
 
-### Cells { #cells }
+</details>
 
-`cells`. Cracked pattern: energy, ice, caustics. Material and screen shaders.
+<details class="block" id="cells" markdown>
+<summary><b>Cells</b> <code>cells</code> <span>Cracked pattern: energy, ice, caustics</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -385,9 +467,12 @@ No inputs.
 
 </div>
 
-### Sparkles { #sparkles }
+</details>
 
-`sparkles`. Little points that twinkle. Material and screen shaders.
+<details class="block" id="sparkles" markdown>
+<summary><b>Sparkles</b> <code>sparkles</code> <span>Little points that twinkle</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -400,11 +485,14 @@ No inputs.
 
 </div>
 
+</details>
+
 ## Movement
 
-### Scroll { #scroll }
+<details class="block" id="scroll" markdown>
+<summary><b>Scroll</b> <code>scroll</code> <span>Slides whatever you wire it into</span></summary>
 
-`scroll`. Slides whatever you wire it into. Material and screen shaders.
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -418,9 +506,12 @@ No inputs.
 
 </div>
 
-### Distort { #distort }
+</details>
 
-`distort`. Bends the shape with another pattern, the key to fire. Material and screen shaders.
+<details class="block" id="distort" markdown>
+<summary><b>Distort</b> <code>distort</code> <span>Bends the shape with another pattern, the key to fire</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -434,9 +525,12 @@ No inputs.
 
 </div>
 
-### Swirl { #swirl }
+</details>
 
-`swirl`. Twists around the center. Material and screen shaders.
+<details class="block" id="swirl" markdown>
+<summary><b>Swirl</b> <code>swirl</code> <span>Twists around the center</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -450,9 +544,12 @@ No inputs.
 
 </div>
 
-### Wave { #wave }
+</details>
 
-`wave`. Ripples like water or heat. Material and screen shaders.
+<details class="block" id="wave" markdown>
+<summary><b>Wave</b> <code>wave</code> <span>Ripples like water or heat</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -465,9 +562,12 @@ No inputs.
 
 </div>
 
-### Zoom { #zoom }
+</details>
 
-`zoom`. Makes things smaller and repeated, or bigger. Material and screen shaders.
+<details class="block" id="zoom" markdown>
+<summary><b>Zoom</b> <code>zoom</code> <span>Makes things smaller and repeated, or bigger</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -478,9 +578,12 @@ No inputs.
 
 </div>
 
-### Around center { #polar }
+</details>
 
-`polar`. Wraps patterns in a circle. Material and screen shaders.
+<details class="block" id="polar" markdown>
+<summary><b>Around center</b> <code>polar</code> <span>Wraps patterns in a circle</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -490,9 +593,12 @@ No inputs.
 
 </div>
 
-### Pixelate { #pixelate }
+</details>
 
-`pixelate`. Blocky retro look. Material and screen shaders.
+<details class="block" id="pixelate" markdown>
+<summary><b>Pixelate</b> <code>pixelate</code> <span>Blocky retro look</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -503,11 +609,14 @@ No inputs.
 
 </div>
 
+</details>
+
 ## Color
 
-### Colorize { #colorize }
+<details class="block" id="colorize" markdown>
+<summary><b>Colorize</b> <code>colorize</code> <span>Paints a black and white shape with three colors</span></summary>
 
-`colorize`. Paints a black and white shape with three colors. Material and screen shaders.
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -521,9 +630,12 @@ No inputs.
 
 </div>
 
-### Brighter { #brightness }
+</details>
 
-`brightness`. Makes it brighter or darker. Material and screen shaders.
+<details class="block" id="brightness" markdown>
+<summary><b>Brighter</b> <code>brightness</code> <span>Makes it brighter or darker</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -534,9 +646,12 @@ No inputs.
 
 </div>
 
-### Cut out { #sharpen }
+</details>
 
-`sharpen`. Turns soft gradients into crisp shapes. Material and screen shaders.
+<details class="block" id="sharpen" markdown>
+<summary><b>Cut out</b> <code>sharpen</code> <span>Turns soft gradients into crisp shapes</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -548,9 +663,12 @@ No inputs.
 
 </div>
 
-### Invert { #invert }
+</details>
 
-`invert`. Swaps light and dark. Material and screen shaders.
+<details class="block" id="invert" markdown>
+<summary><b>Invert</b> <code>invert</code> <span>Swaps light and dark</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -560,9 +678,12 @@ No inputs.
 
 </div>
 
-### Black and white { #grayscale }
+</details>
 
-`grayscale`. Removes the color. Material and screen shaders.
+<details class="block" id="grayscale" markdown>
+<summary><b>Black and white</b> <code>grayscale</code> <span>Removes the color</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -573,9 +694,12 @@ No inputs.
 
 </div>
 
-### Shift color { #hue }
+</details>
 
-`hue`. Rotates the hue. Material and screen shaders.
+<details class="block" id="hue" markdown>
+<summary><b>Shift color</b> <code>hue</code> <span>Rotates the hue</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -586,24 +710,14 @@ No inputs.
 
 </div>
 
+</details>
+
 ## Combine
 
-### Multiply { #multiply }
+<details class="block" id="multiply" markdown>
+<summary><b>Multiply</b> <code>multiply</code> <span>Keeps only where both are bright, use it to mask</span></summary>
 
-`multiply`. Keeps only where both are bright, use it to mask. Material and screen shaders.
-
-<div class="fields" markdown>
-
-| Input | In the editor | Kind | Default | Drag range |
-|---|---|---|---|---|
-| `a` | first | wire | built in |  |
-| `b` | second | wire | built in |  |
-
-</div>
-
-### Add { #add }
-
-`add`. Piles light on top of light. Material and screen shaders.
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -614,9 +728,28 @@ No inputs.
 
 </div>
 
-### Subtract { #subtract }
+</details>
 
-`subtract`. Carves the second out of the first. Material and screen shaders.
+<details class="block" id="add" markdown>
+<summary><b>Add</b> <code>add</code> <span>Piles light on top of light</span></summary>
+
+Material and screen shaders.
+
+<div class="fields" markdown>
+
+| Input | In the editor | Kind | Default | Drag range |
+|---|---|---|---|---|
+| `a` | first | wire | built in |  |
+| `b` | second | wire | built in |  |
+
+</div>
+
+</details>
+
+<details class="block" id="subtract" markdown>
+<summary><b>Subtract</b> <code>subtract</code> <span>Carves the second out of the first</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -627,9 +760,12 @@ No inputs.
 
 </div>
 
-### Mix { #mix }
+</details>
 
-`mix`. Blends two things, the amount can be a shape. Material and screen shaders.
+<details class="block" id="mix" markdown>
+<summary><b>Mix</b> <code>mix</code> <span>Blends two things, the amount can be a shape</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -641,9 +777,12 @@ No inputs.
 
 </div>
 
-### Pulse { #pulse }
+</details>
 
-`pulse`. A value that goes up and down on its own. Material and screen shaders.
+<details class="block" id="pulse" markdown>
+<summary><b>Pulse</b> <code>pulse</code> <span>A value that goes up and down on its own</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -655,11 +794,14 @@ No inputs.
 
 </div>
 
+</details>
+
 ## Screen
 
-### Game view { #view }
+<details class="block" id="view" markdown>
+<summary><b>Game view</b> <code>view</code> <span>What the player sees, wire Wave or Pixelate into its position</span></summary>
 
-`view`. What the player sees, wire Wave or Pixelate into its position. Screen shaders only.
+Screen shaders only.
 
 <div class="fields" markdown>
 
@@ -669,9 +811,12 @@ No inputs.
 
 </div>
 
-### Blurred view { #blur }
+</details>
 
-`blur`. The player view, out of focus. Screen shaders only.
+<details class="block" id="blur" markdown>
+<summary><b>Blurred view</b> <code>blur</code> <span>The player view, out of focus</span></summary>
+
+Screen shaders only.
 
 <div class="fields" markdown>
 
@@ -682,9 +827,12 @@ No inputs.
 
 </div>
 
-### Color split { #split }
+</details>
 
-`split`. Separates red and blue, a glitch or impact look. Screen shaders only.
+<details class="block" id="split" markdown>
+<summary><b>Color split</b> <code>split</code> <span>Separates red and blue, a glitch or impact look</span></summary>
+
+Screen shaders only.
 
 <div class="fields" markdown>
 
@@ -695,9 +843,12 @@ No inputs.
 
 </div>
 
-### Vignette { #vignette }
+</details>
 
-`vignette`. Tints the borders of the view. Screen shaders only.
+<details class="block" id="vignette" markdown>
+<summary><b>Vignette</b> <code>vignette</code> <span>Tints the borders of the view</span></summary>
+
+Screen shaders only.
 
 <div class="fields" markdown>
 
@@ -710,9 +861,12 @@ No inputs.
 
 </div>
 
-### Old film { #film }
+</details>
 
-`film`. Grain and scanlines. Screen shaders only.
+<details class="block" id="film" markdown>
+<summary><b>Old film</b> <code>film</code> <span>Grain and scanlines</span></summary>
+
+Screen shaders only.
 
 <div class="fields" markdown>
 
@@ -724,9 +878,12 @@ No inputs.
 
 </div>
 
-### Shake { #shake }
+</details>
 
-`shake`. Trembling view, wire it into the position of Game view. Screen shaders only.
+<details class="block" id="shake" markdown>
+<summary><b>Shake</b> <code>shake</code> <span>Trembling view, wire it into the position of Game view</span></summary>
+
+Screen shaders only.
 
 <div class="fields" markdown>
 
@@ -738,9 +895,12 @@ No inputs.
 
 </div>
 
-### Speed blur { #zoom_blur }
+</details>
 
-`zoom_blur`. Streaks towards the center, for dashes and impacts. Screen shaders only.
+<details class="block" id="zoom_blur" markdown>
+<summary><b>Speed blur</b> <code>zoom_blur</code> <span>Streaks towards the center, for dashes and impacts</span></summary>
+
+Screen shaders only.
 
 <div class="fields" markdown>
 
@@ -751,11 +911,14 @@ No inputs.
 
 </div>
 
+</details>
+
 ## World
 
-### Distance to world { #depth }
+<details class="block" id="depth" markdown>
+<summary><b>Distance to world</b> <code>depth</code> <span>0 next to you, 1 at the chosen distance</span></summary>
 
-`depth`. 0 next to you, 1 at the chosen distance. Screen shaders only.
+Screen shaders only.
 
 <div class="fields" markdown>
 
@@ -766,9 +929,12 @@ No inputs.
 
 </div>
 
-### Outlines { #outline }
+</details>
 
-`outline`. Draws the edges of everything you see. Screen shaders only.
+<details class="block" id="outline" markdown>
+<summary><b>Outlines</b> <code>outline</code> <span>Draws the edges of everything you see</span></summary>
+
+Screen shaders only.
 
 <div class="fields" markdown>
 
@@ -781,9 +947,12 @@ No inputs.
 
 </div>
 
-### Distance fog { #distance_fog }
+</details>
 
-`distance_fog`. Far things fade into a color. Screen shaders only.
+<details class="block" id="distance_fog" markdown>
+<summary><b>Distance fog</b> <code>distance_fog</code> <span>Far things fade into a color</span></summary>
+
+Screen shaders only.
 
 <div class="fields" markdown>
 
@@ -796,9 +965,12 @@ No inputs.
 
 </div>
 
-### Scan wave { #scan }
+</details>
 
-`scan`. A ring of light travelling away from you over the terrain. Screen shaders only.
+<details class="block" id="scan" markdown>
+<summary><b>Scan wave</b> <code>scan</code> <span>A ring of light travelling away from you over the terrain</span></summary>
+
+Screen shaders only.
 
 <div class="fields" markdown>
 
@@ -812,9 +984,12 @@ No inputs.
 
 </div>
 
-### World position { #world_position }
+</details>
 
-`world_position`. Block coordinates under each pixel, for patterns fixed to the ground. Screen shaders only.
+<details class="block" id="world_position" markdown>
+<summary><b>World position</b> <code>world_position</code> <span>Block coordinates under each pixel, for patterns fixed to the ground</span></summary>
+
+Screen shaders only.
 
 <div class="fields" markdown>
 
@@ -824,11 +999,14 @@ No inputs.
 
 </div>
 
+</details>
+
 ## Feedback
 
-### Motion trails { #trails }
+<details class="block" id="trails" markdown>
+<summary><b>Motion trails</b> <code>trails</code> <span>Moving things leave a fading trail (visible once applied in game)</span></summary>
 
-`trails`. Moving things leave a fading trail (visible once applied in game). Screen shaders only.
+Screen shaders only.
 
 <div class="fields" markdown>
 
@@ -840,9 +1018,12 @@ No inputs.
 
 </div>
 
-### Previous frame { #previous }
+</details>
 
-`previous`. What this effect drew last frame. Screen shaders only.
+<details class="block" id="previous" markdown>
+<summary><b>Previous frame</b> <code>previous</code> <span>What this effect drew last frame</span></summary>
+
+Screen shaders only.
 
 <div class="fields" markdown>
 
@@ -852,11 +1033,14 @@ No inputs.
 
 </div>
 
+</details>
+
 ## Math
 
-### Divide { #divide }
+<details class="block" id="divide" markdown>
+<summary><b>Divide</b> <code>divide</code> <span>a / b</span></summary>
 
-`divide`. a / b. Material and screen shaders.
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -867,9 +1051,12 @@ No inputs.
 
 </div>
 
-### Power { #power }
+</details>
 
-`power`. Value raised to an exponent, changes contrast. Material and screen shaders.
+<details class="block" id="power" markdown>
+<summary><b>Power</b> <code>power</code> <span>Value raised to an exponent, changes contrast</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -880,22 +1067,12 @@ No inputs.
 
 </div>
 
-### Minimum { #minimum }
+</details>
 
-`minimum`. The darkest of both. Material and screen shaders.
+<details class="block" id="minimum" markdown>
+<summary><b>Minimum</b> <code>minimum</code> <span>The darkest of both</span></summary>
 
-<div class="fields" markdown>
-
-| Input | In the editor | Kind | Default | Drag range |
-|---|---|---|---|---|
-| `a` | a | wire | built in |  |
-| `b` | b | wire | built in |  |
-
-</div>
-
-### Maximum { #maximum }
-
-`maximum`. The brightest of both. Material and screen shaders.
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -906,9 +1083,28 @@ No inputs.
 
 </div>
 
-### Remap { #remap }
+</details>
 
-`remap`. Moves a value from one range to another. Material and screen shaders.
+<details class="block" id="maximum" markdown>
+<summary><b>Maximum</b> <code>maximum</code> <span>The brightest of both</span></summary>
+
+Material and screen shaders.
+
+<div class="fields" markdown>
+
+| Input | In the editor | Kind | Default | Drag range |
+|---|---|---|---|---|
+| `a` | a | wire | built in |  |
+| `b` | b | wire | built in |  |
+
+</div>
+
+</details>
+
+<details class="block" id="remap" markdown>
+<summary><b>Remap</b> <code>remap</code> <span>Moves a value from one range to another</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -922,9 +1118,12 @@ No inputs.
 
 </div>
 
-### Clamp { #clamp }
+</details>
 
-`clamp`. Keeps a value inside limits. Material and screen shaders.
+<details class="block" id="clamp" markdown>
+<summary><b>Clamp</b> <code>clamp</code> <span>Keeps a value inside limits</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -936,9 +1135,12 @@ No inputs.
 
 </div>
 
-### Function { #math }
+</details>
 
-`math`. Sine, absolute value, rounding and more. Material and screen shaders.
+<details class="block" id="math" markdown>
+<summary><b>Function</b> <code>math</code> <span>Sine, absolute value, rounding and more</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -949,9 +1151,12 @@ No inputs.
 
 </div>
 
-### Threshold { #step }
+</details>
 
-`step`. 0 below the edge, 1 above. Material and screen shaders.
+<details class="block" id="step" markdown>
+<summary><b>Threshold</b> <code>step</code> <span>0 below the edge, 1 above</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -962,9 +1167,12 @@ No inputs.
 
 </div>
 
-### Modulo { #modulo }
+</details>
 
-`modulo`. Remainder, makes repeating ramps. Material and screen shaders.
+<details class="block" id="modulo" markdown>
+<summary><b>Modulo</b> <code>modulo</code> <span>Remainder, makes repeating ramps</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -975,9 +1183,12 @@ No inputs.
 
 </div>
 
-### If greater { #compare }
+</details>
 
-`compare`. Picks one of two depending on a comparison. Material and screen shaders.
+<details class="block" id="compare" markdown>
+<summary><b>If greater</b> <code>compare</code> <span>Picks one of two depending on a comparison</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -990,9 +1201,12 @@ No inputs.
 
 </div>
 
-### Distance { #distance }
+</details>
 
-`distance`. Distance to a point. Material and screen shaders.
+<details class="block" id="distance" markdown>
+<summary><b>Distance</b> <code>distance</code> <span>Distance to a point</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -1004,9 +1218,12 @@ No inputs.
 
 </div>
 
-### Angle { #angle }
+</details>
 
-`angle`. Direction around the center, from 0 to 1. Material and screen shaders.
+<details class="block" id="angle" markdown>
+<summary><b>Angle</b> <code>angle</code> <span>Direction around the center, from 0 to 1</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -1016,9 +1233,12 @@ No inputs.
 
 </div>
 
-### Take channel { #split_channel }
+</details>
 
-`split_channel`. Extracts red, green, blue or alpha. Material and screen shaders.
+<details class="block" id="split_channel" markdown>
+<summary><b>Take channel</b> <code>split_channel</code> <span>Extracts red, green, blue or alpha</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -1029,9 +1249,12 @@ No inputs.
 
 </div>
 
-### Combine { #combine }
+</details>
 
-`combine`. Builds a color or a position from four values. Material and screen shaders.
+<details class="block" id="combine" markdown>
+<summary><b>Combine</b> <code>combine</code> <span>Builds a color or a position from four values</span></summary>
+
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -1044,11 +1267,14 @@ No inputs.
 
 </div>
 
+</details>
+
 ## Code
 
-### Code { #code }
+<details class="block" id="code" markdown>
+<summary><b>Code</b> <code>code</code> <span>Write GLSL: anything a shader can do. Inputs a b c d, uv, Time</span></summary>
 
-`code`. Write GLSL: anything a shader can do. Inputs a b c d, uv, Time. Material and screen shaders.
+Material and screen shaders.
 
 <div class="fields" markdown>
 
@@ -1062,11 +1288,14 @@ No inputs.
 
 </div>
 
+</details>
+
 ## Output
 
-### Result { #material_output }
+<details class="block" id="material_output" markdown>
+<summary><b>Result</b> <code>material_output</code> <span>What the material looks like. Black is transparent</span></summary>
 
-`material_output`. What the material looks like. Black is transparent. Material shaders only.
+Material shaders only.
 
 <div class="fields" markdown>
 
@@ -1083,9 +1312,12 @@ No inputs.
 
 </div>
 
-### Result { #screen_output }
+</details>
 
-`screen_output`. What the player ends up seeing. Screen shaders only.
+<details class="block" id="screen_output" markdown>
+<summary><b>Result</b> <code>screen_output</code> <span>What the player ends up seeing</span></summary>
+
+Screen shaders only.
 
 <div class="fields" markdown>
 
@@ -1095,3 +1327,5 @@ No inputs.
 | `strength` | strength | number | `1` | 0 to 1 |
 
 </div>
+
+</details>

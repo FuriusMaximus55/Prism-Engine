@@ -1,224 +1,176 @@
-/* Live previews of the home page and the Effect Maker. Plain canvas, no dependencies. */
+/* Small helpers over the written pages. Without JavaScript every page is still complete. */
 (function () {
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function glow(g, x, y, r, rgb, a) {
-    const s = g.createRadialGradient(x, y, 0, x, y, r);
-    s.addColorStop(0, `rgba(${rgb},${a})`);
-    s.addColorStop(1, `rgba(${rgb},0)`);
-    g.fillStyle = s;
-    g.fillRect(x - r, y - r, r * 2, r * 2);
-  }
-
-  /* Runs frame(dt, ctx, width, height) while the canvas is on the page */
-  function animate(canvas, frame) {
-    const g = canvas.getContext("2d");
-    let last = performance.now(), frames = 0;
-    function loop(now) {
-      if (!canvas.isConnected) return;
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      const w = canvas.clientWidth, h = canvas.clientHeight, d = Math.min(2, window.devicePixelRatio || 1);
-      if (w && canvas.width !== Math.round(w * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); }
-      g.setTransform(d, 0, 0, d, 0, 0);
-      g.clearRect(0, 0, w, h);
-      frame(dt, g, w, h);
-      if (still) while (++frames < 40) { g.clearRect(0, 0, w, h); frame(0.04, g, w, h); }
-      if (!still) requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
-  }
-
-  /* ---------- Effect Maker ---------- */
-  const BASE = { rate: 120, burst: 0, life: 1.2, size: 0.18, spread: 0.15, up: 1.5, random: 0.6, gravity: 0,
-                 drag: 0, turbulence: 0, ring: 0, radial: 0, orbit: 0, glow: 1.2,
-                 c1: "#ffffff", c2: "#ff8a20", c3: "#a01000" };
-  const PRESETS = {
-    "Campfire": { rate: 90, life: 1.1, size: 0.35, spread: 0.25, up: 1.4, random: 0.35, turbulence: 2 },
-    "Fountain": { rate: 200, life: 1.6, size: 0.12, up: 5, random: 1.2, gravity: -8, c1: "#ffffff", c2: "#40b0ff", c3: "#1030a0" },
-    "Explosion": { rate: 0, burst: 300, life: 1.1, size: 0.25, up: 0, random: 7, drag: 3, glow: 1.8, c1: "#fff6c0", c2: "#ff7020", c3: "#601000" },
-    "Magic ring": { rate: 220, life: 1.2, size: 0.14, spread: 0.03, up: 0.5, random: 0.1, ring: 1.4, orbit: 140, c1: "#ffffff", c2: "#b060ff", c3: "#3010a0" },
-    "Snow": { rate: 80, life: 3, size: 0.09, spread: 2, up: -0.4, random: 0.2, turbulence: 0.8, glow: 0.4, c1: "#ffffff", c2: "#d8f0ff", c3: "#90b0d0" },
-    "Shockwave": { rate: 0, burst: 220, life: 0.8, size: 0.22, spread: 0.05, up: 0, random: 0.2, ring: 0.3, radial: 7, drag: 2, c1: "#ffffff", c2: "#40ffd0", c3: "#0060a0" }
+  const el = (tag, props, parent) => {
+    const e = Object.assign(document.createElement(tag), props);
+    if (parent) parent.appendChild(e);
+    return e;
   };
-  const SLIDERS = [
-    ["rate", "Flow", 0, 500, 5, "Particles per second"], ["burst", "Burst", 0, 600, 10, "Particles all at once"],
-    ["life", "Life", 0.1, 4, 0.1, "Seconds each one lives"], ["size", "Size", 0.03, 0.8, 0.01, "Blocks"],
-    ["spread", "Spread", 0, 3, 0.05, "Size of the birth area"], ["up", "Rise", -4, 8, 0.1, "Upward speed"],
-    ["random", "Chaos", 0, 8, 0.1, "Random speed"], ["gravity", "Gravity", -15, 8, 0.5, "Negative pulls down"],
-    ["drag", "Friction", 0, 6, 0.1, "Slows them down"], ["turbulence", "Swirl", 0, 8, 0.2, "Turbulence"],
-    ["ring", "Ring", 0, 3, 0.1, "Born on a circle"], ["radial", "Outward", -4, 8, 0.2, "Speed away from the middle"],
-    ["orbit", "Orbit", -360, 360, 10, "Degrees per second"], ["glow", "Glow", 0, 3, 0.1, "Bloom"]];
 
-  function rgb(hex) { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+  /* ---------- Home: a file that explains itself ---------- */
+  // Each line is [text] or [text, title, explanation, page]
+  const EXAMPLES = {
+    "Explosion": [
+      ['{'],
+      ['  "format": 1,', "format", "Version of the file format. It is always 1.", "effects/file/#root"],
+      ['  "duration": 1.5,', "duration", "Length of one cycle in seconds. From 0.05 to 600.", "effects/file/#root"],
+      ['  "anchor": {"type": "world"},', "anchor", "The effect stays where it was cast. It can also follow an entity or its hand.", "effects/file/#anchor"],
+      ['  "layers": ['],
+      ['    {"type": "sprites",', "sprites", "A layer of particles. An effect stacks up to 24 layers.", "effects/particles/"],
+      ['     "burst": 260, "life": 1,', "burst and life", "260 particles born at once, each living 1 second.", "effects/particles/#emission"],
+      ['     "velocityRandom": 8, "drag": 3,', "movement", "They fly off in random directions and air friction stops them.", "effects/particles/#movement"],
+      ['     "size": [0.3, 0],', "size", "In blocks, at birth and at death. Here they shrink to nothing.", "effects/particles/#appearance"],
+      ['     "color": ["#FFF6C0", "#FF7020", "#40000000"],', "color", "From birth to death. The last two digits of the third one are opacity: it fades out.", "effects/common/#appearance"],
+      ['     "glow": 1.8},', "glow", "Bloom around the particles, from 0 to 4.", "effects/common/#appearance"],
+      ['    {"type": "distort", "mode": "wave", "radius": [0.5, 7]},', "distort", "A shockwave that bends the picture, growing from 0.5 to 7 blocks.", "effects/world/#distort"],
+      ['    {"type": "shake", "strength": 3, "life": 0.5},', "shake", "Shakes the camera of players nearby for half a second.", "effects/feedback/#shake"],
+      ['    {"type": "sound", "sound": "minecraft:entity.generic.explode"}', "sound", "Any sound of the game or of a mod.", "effects/feedback/#sound"],
+      ['  ]'], ['}']
+    ],
+    "Magic circle": [
+      ['{'],
+      ['  "format": 1,', "format", "Version of the file format. It is always 1.", "effects/file/#root"],
+      ['  "duration": 4, "loop": true,', "duration and loop", "A 4 second cycle that starts again until you remove it.", "effects/file/#root"],
+      ['  "anchor": {"type": "world"},', "anchor", "The effect stays where it was cast.", "effects/file/#anchor"],
+      ['  "layers": ['],
+      ['    {"type": "sprites",', "sprites", "A layer of particles.", "effects/particles/"],
+      ['     "rate": 220, "life": 1.2,', "rate and life", "220 particles per second, each living 1.2 seconds.", "effects/particles/#emission"],
+      ['     "ring": 1.5, "orbit": 140,', "ring and orbit", "Born on a circle of 1.5 blocks and turning around it at 140 degrees per second.", "effects/particles/#movement"],
+      ['     "color": ["#FFFFFF", "#B060FF", "#3010A000"]},', "color", "White at birth, then violet, then transparent.", "effects/common/#appearance"],
+      ['    {"type": "mesh", "shape": "ring",', "mesh", "A flat 3D ring under the particles.", "effects/ribbons/#mesh"],
+      ['     "radius": [1.5, 1.5], "spin": 90}', "radius and spin", "Same radius from start to end, turning 90 degrees per second.", "effects/ribbons/#mesh"],
+      ['  ]'], ['}']
+    ],
+    "Sword trail": [
+      ['{'],
+      ['  "format": 1,', "format", "Version of the file format. It is always 1.", "effects/file/#root"],
+      ['  "duration": 5, "loop": true,', "duration and loop", "Keeps running until you remove it.", "effects/file/#root"],
+      ['  "anchor": {"type": "hand"},', "anchor", "Follows the hand of whoever carries the effect.", "effects/file/#anchor"],
+      ['  "bind": {"hold": "item", "items": ["#minecraft:swords"]},', "bind", "Appears by itself on anyone holding a sword.", "effects/file/#bind"],
+      ['  "layers": ['],
+      ['    {"type": "trail",', "trail", "A ribbon left behind as the hand moves.", "effects/ribbons/#trail"],
+      ['     "life": 0.45, "width": [0.45, 0],', "life and width", "The tail lasts 0.45 seconds and narrows from 0.45 blocks to nothing.", "effects/ribbons/#trail"],
+      ['     "color": ["#FFFFFF", "#FF4FD8", "#5A2BFF00"]}', "color", "From white through pink to transparent violet.", "effects/common/#appearance"],
+      ['  ]'], ['}']
+    ]
+  };
 
-  function json(v) {
-    const layer = { type: "sprites" };
-    if (v.rate > 0) layer.rate = v.rate;
-    if (v.burst > 0) layer.burst = v.burst;
-    if (!v.rate && !v.burst) layer.rate = 1;
-    layer.life = v.life;
-    if (v.spread) layer.spread = v.spread;
-    if (v.ring) layer.ring = v.ring;
-    if (v.radial) layer.radial = v.radial;
-    if (v.up) layer.velocity = [0, v.up, 0];
-    if (v.random) layer.velocityRandom = v.random;
-    if (v.gravity) layer.acceleration = [0, v.gravity, 0];
-    if (v.drag) layer.drag = v.drag;
-    if (v.turbulence) layer.turbulence = v.turbulence;
-    if (v.orbit) layer.orbit = v.orbit;
-    layer.size = [v.size, 0];
-    layer.color = [v.c1, v.c2, v.c3 + "00"].map(c => c.toUpperCase());
-    if (v.glow) layer.glow = v.glow;
-    return JSON.stringify({ format: 1, duration: Math.max(2, Math.ceil(v.life)), loop: v.burst === 0,
-                            anchor: { type: "world" }, layers: [layer] }, null, 2);
-  }
+  function anatomy(root) {
+    const tabs = el("div", { className: "anatomy-tabs" }, root);
+    const file = el("div", { className: "anatomy-file" }, root);
+    const note = el("div", { className: "anatomy-note" }, root);
+    note.setAttribute("aria-live", "polite");
 
-  /* Draws the particles described by v until the canvas leaves the page. Returns a function that starts over */
-  function preview(canvas, v) {
-    let parts = [], owed = 0, clock = 0, burstDue = true;
-    const rnd = () => Math.random() * 2 - 1;
-    function spawn() {
-      const a = Math.random() * Math.PI * 2;
-      parts.push({ age: 0, seed: Math.random(),
-        x: Math.cos(a) * v.ring + rnd() * v.spread, y: rnd() * v.spread, z: Math.sin(a) * v.ring + rnd() * v.spread,
-        vx: Math.cos(a) * v.radial + rnd() * v.random, vy: v.up + rnd() * v.random, vz: Math.sin(a) * v.radial + rnd() * v.random });
+    function explain(line, button) {
+      file.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === button));
+      note.textContent = "";
+      el("strong", { textContent: line[1] }, note);
+      el("p", { textContent: line[2] }, note);
+      el("a", { textContent: "All its options", href: line[3] }, note);
     }
-    animate(canvas, (dt, g, w, h) => {
-      if (w < 1) return;
-      clock += dt;
-      if (v.burst && (burstDue || clock > v.life + 0.6)) { for (let i = 0; i < v.burst; i++) spawn(); clock = 0; burstDue = false; }
-      owed += v.rate * dt;
-      while (owed >= 1 && parts.length < 2500) { spawn(); owed--; }
-      owed %= 1;
-      const unit = h / 7, cx = w / 2, cy = h * 0.7;
-      const tone = [rgb(v.c1), rgb(v.c2), rgb(v.c3)];
-      g.strokeStyle = "rgba(255,255,255,.09)";
-      g.lineWidth = 1;
-      for (let i = -4; i <= 4; i++) {
-        g.beginPath(); g.moveTo(cx + i * unit - unit, cy - unit * 0.9); g.lineTo(cx + i * unit + unit, cy + unit * 0.9); g.stroke();
-      }
-      for (let i = -3; i <= 3; i++) {
-        g.beginPath(); g.moveTo(cx - 5 * unit + i * unit * 0.33, cy + i * unit * 0.3); g.lineTo(cx + 5 * unit + i * unit * 0.33, cy + i * unit * 0.3); g.stroke();
-      }
-      g.globalCompositeOperation = "lighter";
-      const keep = Math.exp(-v.drag * dt);
-      for (let i = parts.length - 1; i >= 0; i--) {
-        const p = parts[i];
-        p.age += dt;
-        if (p.age >= v.life) { parts.splice(i, 1); continue; }
-        p.vx *= keep; p.vy = p.vy * keep + v.gravity * dt; p.vz *= keep;
-        if (v.turbulence) {
-          const t = p.age + p.seed * 2, push = v.turbulence * dt * 0.5, f = 2;
-          p.vx += (Math.sin(p.y * f * 1.1 + t * 1.7) + Math.sin(p.z * f * 0.7 - t * 2.3)) * push;
-          p.vy += (Math.sin(p.z * f * 1.3 + t * 2.1) + Math.sin(p.x * f * 0.9 - t * 1.3)) * push;
-          p.vz += (Math.sin(p.x * f * 1.2 + t * 1.9) + Math.sin(p.y * f * 0.8 - t * 1.1)) * push;
+    function show(name, tab) {
+      tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === tab));
+      file.textContent = "";
+      let first = true;
+      EXAMPLES[name].forEach(line => {
+        const row = el(line.length > 1 ? "button" : "div", { textContent: line[0] }, file);
+        if (line.length < 2) return;
+        row.type = "button";
+        row.addEventListener("click", () => explain(line, row));
+        // Open on the first layer, the line that says most
+        if (first && line[1] !== "format" && line[0].includes('"type":') && !line[0].includes('"anchor"')) {
+          first = false;
+          explain(line, row);
         }
-        p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
-        if (v.orbit) {
-          const a = v.orbit * Math.PI / 180 * dt, c = Math.cos(a), s = Math.sin(a), x = p.x, z = p.z;
-          p.x = x * c - z * s; p.z = x * s + z * c;
+      });
+    }
+    Object.keys(EXAMPLES).forEach((name, i) => {
+      const tab = el("button", { type: "button", textContent: name }, tabs);
+      tab.addEventListener("click", () => show(name, tab));
+      if (!i) show(name, tab);
+    });
+  }
+
+  /* ---------- Reference: field tables become a filterable list ---------- */
+  function fieldLists(page) {
+    const lists = [];
+    page.querySelectorAll("table").forEach(table => {
+      const head = [...table.querySelectorAll("thead th")].map(th => th.textContent.trim());
+      const at = name => head.indexOf(name);
+      if (at("Type") < 0 || at("Default") < 0 || at("What it does") < 0) return;
+      const list = el("dl", { className: "fieldlist" });
+      table.querySelectorAll("tbody tr").forEach(tr => {
+        const cell = name => (at(name) < 0 ? "" : tr.children[at(name)].innerHTML.trim());
+        const row = el("div", {}, list);
+        const term = el("dt", { innerHTML: tr.children[0].innerHTML }, row);
+        el("span", { innerHTML: cell("Type") }, term);
+        const body = el("dd", { innerHTML: cell("What it does") }, row);
+        const facts = el("p", {}, body);
+        const fallback = cell("Default");
+        if (fallback === "required") el("b", { textContent: "Required" }, facts);
+        else if (fallback) el("span", { innerHTML: "Default " + fallback }, facts);
+        if (cell("Allowed")) el("span", { innerHTML: "Allowed " + cell("Allowed") }, facts);
+      });
+      (table.closest(".md-typeset__scrollwrap") || table).replaceWith(list);
+      lists.push(list);
+    });
+    return lists;
+  }
+
+  /* A search box that hides what does not match, and the headings left with nothing under them */
+  function filter(page, label, items, lists) {
+    const bar = el("div", { className: "filter" });
+    const input = el("input", { type: "search", placeholder: label }, bar);
+    input.setAttribute("aria-label", label);
+    const count = el("span", {}, bar);
+    count.setAttribute("aria-live", "polite");
+    page.querySelector("h1").after(bar);
+    input.addEventListener("input", () => {
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.hidden = !words.every(w => text.includes(w));
+        if (!item.hidden) shown++;
+      });
+      count.textContent = words.length ? shown + (shown === 1 ? " match" : " matches") : "";
+      // While searching, only the matches and their headings stay
+      page.classList.toggle("filtering", words.length > 0);
+      page.querySelectorAll(":scope > h2, :scope > h3").forEach(h => {
+        let next = h.nextElementSibling, alive = false;
+        while (next && !/^H[12]$/.test(next.tagName) && !(h.tagName === "H3" && next.tagName === "H3")) {
+          if (lists.some(list => list === next || next.contains(list))
+              && items.some(i => !i.hidden && next.contains(i))) alive = true;
+          if (items.includes(next) && !next.hidden) alive = true;
+          next = next.nextElementSibling;
         }
-        const k = p.age / v.life, half = k < 0.5 ? 0 : 1, m = k * 2 - half;
-        const mix = tone[half].map((c, n) => Math.round(c + (tone[half + 1][n] - c) * m));
-        const alpha = k < 0.5 ? 1 : 2 - 2 * k;
-        const persp = 1 + p.z * 0.06;
-        const x = cx + p.x * unit * persp, y = cy - p.y * unit * persp + p.z * unit * 0.25;
-        const r = Math.max(0.5, v.size * (1 - k) * unit * persp);
-        glow(g, x, y, r, mix.join(), alpha * Math.min(0.6, 0.12 / v.size));
-        if (v.glow) glow(g, x, y, r * 2.5, mix.join(), alpha * 0.08 * v.glow);
-      }
-      g.globalCompositeOperation = "source-over";
-    });
-    return () => { parts = []; clock = 0; burstDue = true; };
-  }
-
-  /* Home page: a file on one side and what it draws on the other */
-  function showcase(root) {
-    const v = {}, names = ["Fountain", "Campfire", "Magic ring", "Explosion"];
-    const code = root.querySelector("pre"), tabs = root.querySelector(".showcase-tabs");
-    const restart = preview(root.querySelector("canvas"), v);
-    function show(name, button) {
-      Object.assign(v, BASE, PRESETS[name]);
-      code.textContent = json(v).replace(/\[\s+([^\[\]{}]*?)\s+\]/g, (m, inner) => "[" + inner.replace(/,\s+/g, ", ") + "]");
-      tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === button));
-      restart();
-    }
-    names.forEach((name, i) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.textContent = name;
-      b.addEventListener("click", () => show(name, b));
-      tabs.appendChild(b);
-      if (!i) show(name, b);
-    });
-  }
-
-  function maker(root) {
-    let restart = () => {};
-    const v = Object.assign({}, BASE, PRESETS.Campfire);
-    const make = (tag, props, parent) => { const e = Object.assign(document.createElement(tag), props); if (parent) parent.appendChild(e); return e; };
-    const presets = make("div", { className: "row" }, root);
-    const grid = make("div", { className: "maker" }, root);
-    const canvas = make("canvas", {}, grid);
-    const panel = make("div", { className: "panel" }, grid);
-    const inputs = {};
-    SLIDERS.forEach(([key, label, min, max, step, help]) => {
-      const row = make("label", { title: help }, panel);
-      make("span", { textContent: label }, row);
-      const input = make("input", { type: "range", min, max, step }, row);
-      const out = make("span", {}, row);
-      inputs[key] = [input, out];
-      input.addEventListener("input", () => { v[key] = +input.value; refresh(); });
-    });
-    const colors = make("div", { className: "row" }, panel);
-    make("span", { textContent: "Colors: start, middle, end " }, colors);
-    ["c1", "c2", "c3"].forEach(key => {
-      const input = make("input", { type: "color" }, colors);
-      inputs[key] = [input];
-      input.addEventListener("input", () => { v[key] = input.value; refresh(); });
-    });
-    const out = make("div", { className: "maker-out" }, root);
-    const bar = make("div", { className: "row" }, out);
-    make("span", { textContent: "File name:" }, bar);
-    const name = make("input", { type: "text", value: "my_effect" }, bar);
-    const download = make("button", { textContent: "Download .prism", type: "button" }, bar);
-    const copy = make("button", { textContent: "Copy text", type: "button" }, bar);
-    const command = make("p", {}, out);
-    const code = make("pre", {}, out);
-    const clean = () => name.value.toLowerCase().replace(/[^a-z0-9_]/g, "_") || "my_effect";
-
-    function refresh() {
-      SLIDERS.forEach(([key]) => { inputs[key][0].value = v[key]; inputs[key][1].textContent = v[key]; });
-      ["c1", "c2", "c3"].forEach(k => inputs[k][0].value = v[k]);
-      code.textContent = json(v);
-      command.innerHTML = `Save it as <code>prisms/myeffects/${clean()}.prism</code>, then type <code>/prism play myeffects:${clean()}</code>`;
-    }
-    name.addEventListener("input", refresh);
-    Object.keys(PRESETS).forEach((label, i) => {
-      const b = make("button", { textContent: label, type: "button", className: i ? "" : "on" }, presets);
-      b.addEventListener("click", () => {
-        Object.assign(v, BASE, PRESETS[label]);
-        presets.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-        restart(); refresh();
+        h.hidden = words.length > 0 && !alive;
       });
     });
-    download.addEventListener("click", () => {
-      const a = make("a", { href: URL.createObjectURL(new Blob([json(v)], { type: "application/json" })), download: clean() + ".prism" });
-      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    });
-    copy.addEventListener("click", () => navigator.clipboard.writeText(json(v)).then(
-      () => { copy.textContent = "Copied"; setTimeout(() => copy.textContent = "Copy text", 1500); },
-      () => { copy.textContent = "Select the text below"; }));
-    refresh();
+  }
 
-    restart = preview(canvas, v);
+  function openLinked() {
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target && target.tagName === "DETAILS") { target.open = true; target.scrollIntoView(); }
   }
 
   function start() {
-    document.querySelectorAll(".showcase:not([data-on])").forEach(e => { e.dataset.on = 1; showcase(e); });
-    document.querySelectorAll("#prism-maker:not([data-on])").forEach(e => { e.dataset.on = 1; maker(e); });
+    const page = document.querySelector(".md-content__inner");
+    if (!page || page.dataset.on) return;
+    page.dataset.on = 1;
+    const example = page.querySelector(".anatomy");
+    if (example) anatomy(example);
+    const blocks = [...page.querySelectorAll("details.block")];
+    if (blocks.length) {
+      filter(page, "Search blocks, for example noise or swirl", blocks, blocks);
+    } else {
+      const lists = fieldLists(page);
+      const rows = lists.flatMap(list => [...list.children]);
+      if (rows.length > 9) filter(page, "Filter the fields of this page", rows, lists);
+    }
+    openLinked();
+    window.addEventListener("hashchange", openLinked);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
-  window.PrismMaker = { json, BASE, PRESETS };
+  window.PrismExamples = EXAMPLES;
 })();

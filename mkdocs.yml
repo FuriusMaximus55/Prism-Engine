@@ -41,7 +41,6 @@ nav:
       - Your first effect: start/first-effect.md
       - How it works: start/concepts.md
   - Guides:
-      - Effect Maker: maker.md
       - Recipes: guides/recipes.md
       - The in-game editor: guides/editor.md
       - Shaders: guides/shaders.md
@@ -49,6 +48,7 @@ nav:
       - Play with friends: guides/multiplayer.md
       - Gallery: gallery.md
   - Effect reference:
+      - All layers: effects/index.md
       - File structure: effects/file.md
       - Common layer fields: effects/common.md
       - Particles: effects/particles.md
