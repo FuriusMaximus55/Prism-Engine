@@ -3,7 +3,7 @@
   "duration": 1.6,
   "anchor": {"type": "world"},
   "layers": [
-    {"model": "prismengine:sword", "space": "world", "bursts": [[0, 3], [0.15, 3], [0.3, 4], [0.45, 4], [0.6, 4]], "life": 2.5, "spread": 3, "position": [0, 8, 0], "velocity": [0, -14, 0], "velocityRandom": 0.8, "face": "velocity", "size": [1.6, 1.6], "color": ["#E8D0FFF0", "#B070FFE0", "#8040FF00"], "glow": 1, "collide": "stop", "onHit": "prismengine:impacto_espada"},
+    {"model": "prismengine:sword", "space": "world", "bursts": [[0, 3], [0.15, 3], [0.3, 4], [0.45, 4], [0.6, 4]], "life": 2.5, "spread": 3, "position": [0, 8, 0], "velocity": [0, -14, 0], "velocityRandom": 0.8, "face": "velocity", "size": [1.6, 1.6], "color": ["#E8D0FFF0", "#B070FFE0", "#8040FF00"], "glow": 1, "collide": "stop", "onHit": "prismengine:sword_impact"},
     {"material": "prismengine:runes", "model": "prismengine:rune", "position": [0, 8.5, 0], "burst": 1, "life": 1.6, "size": [6, 7], "frames": [4, 4], "tumble": [0, 60, 0], "color": ["#C090FF00", "#C090FFFF", "#C090FF00"], "glow": 1.2},
     {"type": "sound", "sound": "minecraft:block.beacon.activate", "pitch": 1.5, "range": 40}
   ]

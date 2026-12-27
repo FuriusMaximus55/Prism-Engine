@@ -53,7 +53,7 @@ import static net.minecraft.commands.Commands.literal;
 public final class PrismServer {
     private static final ResourceLocation IGNI = ResourceLocation.fromNamespaceAndPath("prismengine", "igni");
     private static final ResourceLocation CHARGED =
-            ResourceLocation.fromNamespaceAndPath("prismengine", "orbe_cargado");
+            ResourceLocation.fromNamespaceAndPath("prismengine", "charged_orb");
 
     private PrismServer() {}
 

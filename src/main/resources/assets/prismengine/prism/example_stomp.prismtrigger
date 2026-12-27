@@ -2,7 +2,7 @@
   "format": 1,
   "on": "fall",
   "min": 3,
-  "prism": "prismengine:grieta",
+  "prism": "prismengine:crack",
   "target": "self",
   "cooldown": 0.5,
   "enabled": false

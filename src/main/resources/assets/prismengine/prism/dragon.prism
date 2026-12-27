@@ -29,7 +29,7 @@
         0.17
       ],
       "entity": "minecraft:ender_dragon",
-      "onHit": "prismengine:impacto_abismo"
+      "onHit": "prismengine:abyss_impact"
     },
     {
       "type": "sprites",

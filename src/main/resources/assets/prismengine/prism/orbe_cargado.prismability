@@ -1,7 +1,0 @@
-{"format":1,"animation":"prismengine:charge_throw","cooldown":1,
- "charge":{"min":0.25,"max":2,"prism":"prismengine:orbe_carga","fullPrism":"prismengine:orbe_lleno",
-  "animation":"prismengine:charge_hold","scale":[0.7,1.9],"strength":[0.7,1.6]},
- "actions":[
-  {"at":0.18,"type":"projectile","prism":"prismengine:orbe_disparo","impact":"prismengine:orbe_impacto","speed":24},
-  {"at":0.18,"type":"event","name":"orb_release"}
- ]}

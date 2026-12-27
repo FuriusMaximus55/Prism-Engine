@@ -351,7 +351,7 @@ public final class TriggerEditorScreen extends PrismScreenBase {
         }));
         ui.button(x + LABEL + 87, y, 84, "Show effect", !casts, () -> edit(json -> {
             json.remove("ability");
-            json.addProperty("prism", "prismengine:impacto_espada");
+            json.addProperty("prism", "prismengine:sword_impact");
             json.addProperty("target", "enemy");
         }));
         y += LINE_HEIGHT;
