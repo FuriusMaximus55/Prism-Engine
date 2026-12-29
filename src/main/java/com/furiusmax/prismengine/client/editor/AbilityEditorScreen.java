@@ -282,13 +282,13 @@ final class AbilityEditorScreen extends PreviewEditorScreen {
     }
 
     private static String kind(String type) {
-        return type.equals("push") ? "Push" : type.equals("event") ? "Event" : type.equals("projectile") ? "Projectile" : "Effect";
+        return type.equals("blocks") ? "Blocks" : type.equals("push") ? "Push" : type.equals("event") ? "Event" : type.equals("projectile") ? "Projectile" : "Effect";
     }
 
     /** @return the name shown for an action, without the namespace */
     private static String label(JsonObject a) {
         String type = text(a, "type", "prism");
-        String what = type.equals("push") ? "knockback" : type.equals("event") ? text(a, "name", "?") : text(a, "prism", "?");
+        String what = type.equals("blocks") ? text(a, "move", "raise") : type.equals("push") ? "knockback" : type.equals("event") ? text(a, "name", "?") : text(a, "prism", "?");
         return kind(type) + ": " + what.substring(what.indexOf(':') + 1);
     }
 

@@ -1,5 +1,11 @@
 {
   "key.categories.prismengine": "Prism Engine",
   "key.prismengine.igni": "Cast Igni (example)",
-  "key.prismengine.charge": "Charge orb (example, hold)"
+  "key.prismengine.charge": "Charge orb (example, hold)",
+  "block.prismengine.assembly_core": "Assembly Core",
+  "block.prismengine.helm": "Helm",
+  "block.prismengine.mast": "Mast",
+  "item.prismengine.kinetic_gun": "Kinetic Gun",
+  "block.prismengine.anchor": "Anchor Winch",
+  "block.prismengine.brace": "Brace Bitts"
 }

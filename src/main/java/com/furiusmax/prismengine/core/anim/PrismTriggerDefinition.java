@@ -85,7 +85,7 @@ public record PrismTriggerDefinition(Event on, String item, String effect, float
             action = new PrismAbilityDefinition.Action(0, PrismAbilityDefinition.Kind.PRISM, prism,
                     Json.choice(o, "target", PrismAbilityDefinition.Target.HAND, ""), null, null, 20, 0, false, cast,
                     Json.number(o, "range", 16, 1, 48, ""), Math.round(Json.number(o, "jumps", 3, 1, 16, "")),
-                    Json.number(o, "radius", 5, 1, 32, ""), 32, 0, 0);
+                    Json.number(o, "radius", 5, 1, 32, ""), 32, 0, 0, null);
         }
         return new PrismTriggerDefinition(on, item, effect, Json.number(o, "min", 3, 0, 256, ""), ability, action,
                 Json.number(o, "cooldown", 0.5f, 0, 3600, ""), Json.number(o, "chance", 1, 0, 1, ""),

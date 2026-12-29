@@ -133,6 +133,7 @@ dependencies {
     }
     implementation "curse.maven:better-combat-by-daedelus-639842:8430183"
     implementation "curse.maven:cloth-config-348521:10271212"
+    implementation "curse.maven:worldedit-225608:5830452"
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"

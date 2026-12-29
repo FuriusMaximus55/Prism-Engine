@@ -5,6 +5,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import com.furiusmax.prismengine.core.PrismCast;
+import com.furiusmax.prismengine.physics.PrismBlocks;
 import com.furiusmax.prismengine.core.anim.PrismAbilityDefinition;
 import java.util.*;
 import net.minecraft.resources.ResourceLocation;
@@ -279,9 +280,14 @@ public final class PrismAbilities {
         float scale = charge.scaleMin() + (charge.scaleMax() - charge.scaleMin()) * power;
         float strength = charge.strengthMin() + (charge.strengthMax() - charge.strengthMin()) * power;
         PrismCast cast = new PrismCast(a.cast().tint(), a.cast().scale() * scale, a.cast().hand());
+        var b = a.blocks();
+        if (b != null) {
+            b = new PrismAbilityDefinition.BlockMove(b.move(), b.radius(), b.height(), b.seconds(),
+                    b.speed() * strength, b.damage() * strength, b.bounces(), b.hold(), b.block());
+        }
         return new PrismAbilityDefinition.Action(a.at(), a.kind(), a.prism(), a.target(), a.impact(), a.name(),
                 a.speed(), a.gravity(), a.seek(), cast, a.range(), a.jumps(), a.radius(), a.angle(),
-                a.strength() * strength, a.lift() * strength);
+                a.strength() * strength, a.lift() * strength, b);
     }
 
     private static void perform(Run run, PrismAbilityDefinition.Action action) {
@@ -300,6 +306,7 @@ public final class PrismAbilities {
         switch (action.kind()) {
             case EVENT -> NeoForge.EVENT_BUS.post(new PrismAbilityEvent.Action(caster, source, action.name()));
             case PUSH -> push(caster, level, source, action);
+            case BLOCKS -> PrismBlocks.perform(caster, level, action);
             case PRISM -> {
                 ResourceLocation prism = ResourceLocation.parse(action.prism());
                 if (action.target().needsEnemy() || action.target() == PrismAbilityDefinition.Target.AREA) {

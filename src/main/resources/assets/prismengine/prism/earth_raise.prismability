@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "animation": "prismengine:ground_punch",
+  "cooldown": 2,
+  "actions": [
+    {
+      "at": 0.36,
+      "type": "prism",
+      "prism": "prismengine:crack",
+      "target": "self"
+    },
+    {
+      "at": 0.4,
+      "type": "blocks",
+      "move": "raise",
+      "radius": 2,
+      "height": 8,
+      "seconds": 6
+    }
+  ]
+}

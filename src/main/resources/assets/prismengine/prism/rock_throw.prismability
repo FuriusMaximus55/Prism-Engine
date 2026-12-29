@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "animation": "prismengine:charge_throw",
+  "cooldown": 1.5,
+  "actions": [
+    {
+      "at": 0.1,
+      "type": "blocks",
+      "move": "throw",
+      "radius": 1,
+      "hold": 0.8,
+      "speed": 26,
+      "damage": 8,
+      "bounces": 3
+    }
+  ]
+}

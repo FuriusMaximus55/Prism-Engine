@@ -2,6 +2,11 @@
   "required": true,
   "package": "com.furiusmax.prismengine.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["GameRendererMixin", "ItemInHandRendererMixin", "EntityRenderDispatcherMixin", "ItemRendererMixin", "CastingHandMixin"],
+  "mixins": ["ShipSightMixin", "ConnectionFlightAccessor", "StructureCollisionMixin", "StructureEdgeMixin", "BlockEntityPositionAccessor",
+    "StorageChangeMixin", "ReachMixin", "MenuAccessMixin", "ItemCombinerMenuMixin", "FallingBlockMixin",
+    "PressurePlateMixin", "DryHullMixin",
+    "OpenersCounterMixin", "EntityMechanicsMixin", "LivingMechanicsMixin", "PlayerSleepMixin",
+    "MinecartRailMixin", "TripWireMixin", "PortalFireMixin", "BlockEventMixin", "StorageParticlesMixin"],
+  "client": ["DryParticlesMixin", "ShipRoofMixin", "StrideMixin", "DryCameraMixin", "ClientEffectsMixin", "EntityLightMixin", "GameRendererMixin", "ItemInHandRendererMixin", "EntityRenderDispatcherMixin", "ItemRendererMixin", "CastingHandMixin"],
   "injectors": { "defaultRequire": 1 }
 }

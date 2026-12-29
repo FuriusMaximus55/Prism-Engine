@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "animation": "prismengine:igni_cast",
+  "cooldown": 6,
+  "actions": [
+    {
+      "at": 0.3,
+      "type": "blocks",
+      "move": "meteor",
+      "radius": 2,
+      "speed": 30,
+      "damage": 16,
+      "impact": "prismengine:fireball_impact"
+    }
+  ]
+}

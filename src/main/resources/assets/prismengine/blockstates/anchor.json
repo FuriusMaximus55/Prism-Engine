@@ -1,0 +1,6 @@
+{"variants": {
+  "facing=north": {"model": "prismengine:block/anchor"},
+  "facing=east": {"model": "prismengine:block/anchor", "y": 90},
+  "facing=south": {"model": "prismengine:block/anchor", "y": 180},
+  "facing=west": {"model": "prismengine:block/anchor", "y": 270}
+}}

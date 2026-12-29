@@ -6,6 +6,25 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import com.furiusmax.prismengine.client.*;
 import com.furiusmax.prismengine.client.editor.PrismEditorScreen;
 import com.furiusmax.prismengine.network.PrismPayloads;
+import com.furiusmax.prismengine.client.physics.ClientHelm;
+import com.furiusmax.prismengine.client.physics.ClientSleep;
+import com.furiusmax.prismengine.client.physics.StructureMeshes;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.neoforged.bus.api.EventPriority;
+import com.furiusmax.prismengine.client.physics.CoreRenderer;
+import com.furiusmax.prismengine.client.physics.HelmRenderer;
+import com.furiusmax.prismengine.client.physics.MastRenderer;
+import com.furiusmax.prismengine.client.physics.AnchorRenderer;
+import com.furiusmax.prismengine.client.physics.ShipHud;
+import com.furiusmax.prismengine.client.physics.WindStreaks;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import com.furiusmax.prismengine.client.physics.CoreScreen;
+import com.furiusmax.prismengine.physics.AssemblyCoreBlock;
+import com.furiusmax.prismengine.physics.PrismBlockTypes;
+import com.furiusmax.prismengine.client.physics.StructureEffects;
+import com.furiusmax.prismengine.client.physics.StructureMining;
+import com.furiusmax.prismengine.client.physics.StructureRenderer;
+import com.furiusmax.prismengine.physics.PrismBodies;
 import com.furiusmax.prismengine.client.editor.ShaderEditorScreen;
 import com.furiusmax.prismengine.client.shader.PrismShaders;
 import com.furiusmax.prismengine.client.shader.ShaderOverlays;
@@ -29,7 +48,6 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.config.ModConfig;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.*;
@@ -52,7 +70,6 @@ public class PrismEngine {
     private boolean charging;
 
     public PrismEngine(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.COMMON, PrismConfig.SPEC);
         NeoForge.EVENT_BUS.addListener((ScreenEvent.Init.Post e) -> {
             if (!(e.getScreen() instanceof TitleScreen title) || !PrismConfig.EDITOR_ENABLED.get()) return;
             e.addListener(Button.builder(Component.literal("Prism Editor"),
@@ -60,10 +77,13 @@ public class PrismEngine {
                     .bounds(4, 4, 80, 20).build());
         });
         modBus.addListener((RegisterClientReloadListenersEvent e) -> e.registerReloadListener(PrismLibrary.INSTANCE));
+        // Meshes hold positions in the block atlas, which is stitched again
+        modBus.addListener((RegisterClientReloadListenersEvent e) -> e.registerReloadListener(
+                (ResourceManagerReloadListener) manager -> StructureMeshes.clear()));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
             PrismLibrary.INSTANCE.pollFolder();
             var player = Minecraft.getInstance().player;
-            while (CAST_IGNI.consumeClick()) {
+           /* while (CAST_IGNI.consumeClick()) {
                 if (player == null) continue;
                 // The server shows it to everyone; without the mod there it stays local
                 if (player.connection.hasChannel(PrismPayloads.CastIgni.TYPE)) {
@@ -71,13 +91,13 @@ public class PrismEngine {
                 } else {
                     PrismManager.attachToHand(IGNI, player);
                 }
-            }
+            }*/
             boolean held = player != null && Minecraft.getInstance().screen == null && CHARGE.isDown();
-            if (held != charging && player != null
+           /* if (held != charging && player != null
                     && player.connection.hasChannel(PrismPayloads.ChargeExample.TYPE)) {
                 PacketDistributor.sendToServer(new PrismPayloads.ChargeExample(held));
             }
-            charging = held;
+            charging = held;*/
             PrismManager.tick();
         });
         modBus.addListener((RegisterKeyMappingsEvent e) -> {
@@ -174,6 +194,30 @@ public class PrismEngine {
             pose.mulPose(Axis.ZP.rotation(0.1f * side));
             HandTracker.captureView(e.getArm(), pose, -1 / 16f * side, 10 / 16f, 0);
             pose.popPose();
+        });
+        NeoForge.EVENT_BUS.addListener(StructureMining::tick);
+        NeoForge.EVENT_BUS.addListener(WindStreaks::tick);
+        NeoForge.EVENT_BUS.addListener(WindStreaks::render);
+        NeoForge.EVENT_BUS.addListener(StructureEffects::tick);
+        NeoForge.EVENT_BUS.addListener(StructureMeshes::tick);
+        NeoForge.EVENT_BUS.addListener(StructureEffects::frame);
+        NeoForge.EVENT_BUS.addListener(ClientHelm::input);
+        NeoForge.EVENT_BUS.addListener(ClientHelm::tick);
+        NeoForge.EVENT_BUS.addListener(ClientHelm::scroll);
+        modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(
+                ResourceLocation.fromNamespaceAndPath("prismengine", "ship_hud"), ShipHud::draw));
+        // Last, so nobody can cancel the drawing after the pose was pushed
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ClientSleep::before);
+        NeoForge.EVENT_BUS.addListener(ClientSleep::after);
+        NeoForge.EVENT_BUS.addListener(ClientSleep::camera);
+        NeoForge.EVENT_BUS.addListener(StructureMining::input);
+        AssemblyCoreBlock.screen = CoreScreen::open;
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
+            e.registerEntityRenderer(PrismBodies.STRUCTURE.get(), StructureRenderer::new);
+            e.registerBlockEntityRenderer(PrismBlockTypes.CORE_ENTITY.get(), context -> new CoreRenderer());
+            e.registerBlockEntityRenderer(PrismBlockTypes.HELM_ENTITY.get(), context -> new HelmRenderer());
+            e.registerBlockEntityRenderer(PrismBlockTypes.MAST_ENTITY.get(), context -> new MastRenderer());
+            e.registerBlockEntityRenderer(PrismBlockTypes.ANCHOR_ENTITY.get(), context -> new AnchorRenderer());
         });
         modBus.addListener((EntityRenderersEvent.AddLayers e) -> {
             for (PlayerSkin.Model skin : e.getSkins()) {

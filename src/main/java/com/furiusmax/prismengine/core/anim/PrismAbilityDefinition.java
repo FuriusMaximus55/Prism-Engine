@@ -40,7 +40,24 @@ public record PrismAbilityDefinition(String animation, float cooldown, List<Acti
         }
     }
 
-    public enum Kind { PRISM, PROJECTILE, EVENT, PUSH }
+    public enum Kind { PRISM, PROJECTILE, EVENT, PUSH, BLOCKS }
+
+    /** What a blocks action does with the terrain */
+    public enum Move { RAISE, WALL, THROW, METEOR }
+
+    /**
+     * @param move what is done
+     * @param radius size in blocks from the center
+     * @param height blocks a platform rises, or how tall a wall is
+     * @param seconds time a platform or wall stays up
+     * @param speed blocks per second of what is thrown or falls
+     * @param damage given to who is hit
+     * @param bounces times a thrown piece bounces before it settles
+     * @param hold seconds a thrown piece follows the view before it is let go
+     * @param block what a meteor is made of
+     */
+    public record BlockMove(Move move, int radius, float height, float seconds, float speed, float damage,
+                            int bounces, float hold, String block) {}
 
     /** Where a prism starts */
     public enum Target {
@@ -74,10 +91,11 @@ public record PrismAbilityDefinition(String animation, float cooldown, List<Acti
      * @param range how far the enemy of a targeted action may be
      * @param jumps enemies a chain reaches after the first
      * @param radius how far around the caster an area action reaches
+     * @param blocks settings of a blocks action, {@code null} for the rest
      */
     public record Action(float at, Kind kind, String prism, Target target, String impact, String name, float speed,
                          float gravity, boolean seek, PrismCast cast, float range, int jumps, float radius,
-                         float angle, float strength, float lift) {}
+                         float angle, float strength, float lift, BlockMove blocks) {}
 
     /** @return seconds until the last action */
     public float duration() {
@@ -145,9 +163,12 @@ public record PrismAbilityDefinition(String animation, float cooldown, List<Acti
             case PROJECTILE -> Json.keys(o, path, "at", "type", "prism", "impact", "speed", "gravity", "seek");
             case EVENT -> Json.keys(o, path, "at", "type", "name");
             case PUSH -> Json.keys(o, path, "at", "type", "range", "angle", "strength", "lift");
+            case BLOCKS -> Json.keys(o, path, "at", "type", "move", "radius", "height", "seconds", "speed", "damage",
+                    "bounces", "hold", "block", "range", "impact");
         }
+        BlockMove blocks = kind == Kind.BLOCKS ? blockMove(o, path) : null;
         String prism = id(o, "prism", path);
-        if (kind != Kind.EVENT && kind != Kind.PUSH && prism == null) Json.fail(path + "prism", "is required");
+        if ((kind == Kind.PRISM || kind == Kind.PROJECTILE) && prism == null) Json.fail(path + "prism", "is required");
         String name = Json.text(o, "name", null, path);
         if (kind == Kind.EVENT && (name == null || name.isEmpty())) Json.fail(path + "name", "is required");
         String color = Json.text(o, "color", null, path);
@@ -160,7 +181,18 @@ public record PrismAbilityDefinition(String animation, float cooldown, List<Acti
                 Json.flag(o, "seek", false, path), cast, Json.number(o, "range", kind == Kind.PUSH ? 7 : 16, 1, 48, path),
                 Math.round(Json.number(o, "jumps", 3, 1, 16, path)), Json.number(o, "radius", 5, 1, 32, path),
                 Json.number(o, "angle", 32, 1, 180, path), Json.number(o, "strength", 1.4f, 0, 8, path),
-                Json.number(o, "lift", 0.35f, -4, 4, path));
+                Json.number(o, "lift", 0.35f, -4, 4, path), blocks);
+    }
+
+    private static BlockMove blockMove(JsonObject o, String path) {
+        Move move = Json.choice(o, "move", Move.RAISE, path);
+        String block = id(o, "block", path);
+        return new BlockMove(move, Math.round(Json.number(o, "radius", move == Move.RAISE ? 2 : 1, 0, 8, path)),
+                Json.number(o, "height", move == Move.WALL ? 3 : 6, 1, 64, path),
+                Json.number(o, "seconds", 6, 0, 120, path), Json.number(o, "speed", 24, 1, 80, path),
+                Json.number(o, "damage", move == Move.METEOR ? 14 : 8, 0, 1000, path),
+                Math.round(Json.number(o, "bounces", 3, 0, 20, path)), Json.number(o, "hold", 0.6f, 0, 10, path),
+                block == null ? "minecraft:magma_block" : block);
     }
 
     /** @return an identifier with its namespace, {@code null} if the field is absent */

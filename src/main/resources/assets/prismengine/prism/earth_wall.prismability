@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "animation": "prismengine:ground_punch",
+  "cooldown": 2,
+  "actions": [
+    {
+      "at": 0.4,
+      "type": "blocks",
+      "move": "wall",
+      "radius": 2,
+      "height": 3,
+      "seconds": 8
+    }
+  ]
+}

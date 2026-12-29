@@ -1,0 +1,1 @@
+{"variants": {"facing=south": {"model": "prismengine:block/mast"}, "facing=west": {"model": "prismengine:block/mast", "y": 90}, "facing=north": {"model": "prismengine:block/mast", "y": 180}, "facing=east": {"model": "prismengine:block/mast", "y": 270}}}

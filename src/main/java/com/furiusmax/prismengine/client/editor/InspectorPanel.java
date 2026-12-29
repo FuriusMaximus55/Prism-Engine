@@ -214,7 +214,7 @@ final class InspectorPanel {
                 y = group("Look", panel, y, width, material, glow, radius,
                         choice("blend", "blend", "normal:covers the ground|add:adds light, for circles", "How it mixes with the blocks"));
                 y = group("Mark", panel, y, width,
-                        pair("radius", "radius", 1.5, "Radius when it appears and once grown, up to 8"),
+                        pair("radius", "radius", 1.5, "Radius when it appears and once grown, up to 16"),
                         number("grow", "grow", 0.15, 0.01, "Seconds to reach the second radius"),
                         number("life", "life", 8, 0.1, "Seconds it stays on the ground"),
                         number("fade", "fade", 2, 0.05, "Seconds to disappear at the end"),
